@@ -736,6 +736,40 @@
       flex-wrap: wrap;
     }
 
+    .publish-control {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(10, 14, 23, 0.5);
+    }
+
+    .publish-control input {
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      accent-color: var(--accent-green);
+      cursor: pointer;
+    }
+
+    .publish-control label {
+      margin: 0;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .publish-status {
+      margin-top: 12px;
+      color: var(--accent-green);
+      font-weight: 600;
+    }
+
+    .publish-status.unpublished {
+      color: var(--accent-amber);
+    }
+
     /* Result Info and Marks Tables (From College Result Standard) */
     .info,
     .marks {
@@ -1313,6 +1347,7 @@
     <button class="nav-tab" id="tabBtn_certifications" onclick="showTab('certifications')">🎓 Certification</button>
     <button class="nav-tab" id="tabBtn_aptitude" onclick="showTab('aptitude')">🧩 Aptitude</button>
     <button class="nav-tab" id="tabBtn_test" onclick="showTab('test')">📝 Test</button>
+    <button class="nav-tab" id="tabBtn_admin" onclick="showTab('admin')" style="display: none;">⚙️ Admin</button>
   </div>
 
   <!-- Animated Marquee Notice -->
@@ -1356,6 +1391,20 @@
     <section class="view-section" id="profileView">
       <h2 class="section-title">Student Basic Details</h2>
       <div id="profileContainer"></div>
+    </section>
+
+    <section class="view-section" id="adminView">
+      <div class="container">
+        <h2>Result Publication Control</h2>
+        <div class="publish-control">
+          <input type="checkbox" id="resultPublishToggle" onchange="setResultPublicationStatus(this.checked)">
+          <label for="resultPublishToggle">Publish results for students</label>
+        </div>
+        <div class="publish-status" id="resultPublishStatus" role="status" aria-live="polite"></div>
+        <div class="profile-actions">
+          <button type="button" class="btn-secondary" onclick="logout()">🚪 Logout</button>
+        </div>
+      </div>
     </section>
 
     <!-- 3. MARKSHEET RESULTS LOOKUP VIEW (Regulation, Year, Semester, Reg No & DOB query form) -->
@@ -1676,6 +1725,7 @@
      * Replace AUTH_SCRIPT_URL below with your deployed Google Apps Script Web App URL for Google Sheet 1 (Auth_Profile)
      */
     const AUTH_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-xrb1W_6KcSkliShtCWeGk9yiLMxihf8EWsHHpRLgEM9CsvYhh6knNwTkKokpwhiQ/exec";
+    const RESULT_PUBLISH_STORAGE_KEY = "itmec_results_published";
 
     // Google Apps Script Endpoints Mapping for Semester Marksheets (Google Sheet 2)
     const scriptURLs = {
@@ -1837,6 +1887,13 @@
 
       if (!regnoInput || !passwordInput) {
         showError("Please enter both Registration Number and Password.");
+        return;
+      }
+
+      if (regnoInput === "7708089146" && passwordInput === "22262005") {
+        currentUser = { regno: regnoInput, name: "Administrator", isAdmin: true };
+        sessionStorage.setItem("itmec_user", JSON.stringify(currentUser));
+        showAuthenticatedDashboard();
         return;
       }
 
@@ -2295,6 +2352,19 @@
       document.getElementById("loginView").classList.remove("active");
       document.getElementById("portalNavTabs").style.display = "flex";
 
+      const adminTab = document.getElementById("tabBtn_admin");
+      adminTab.style.display = currentUser.isAdmin ? "inline-flex" : "none";
+
+      if (currentUser.isAdmin) {
+        document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+        document.getElementById("adminView").classList.add("active");
+        document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.remove('active'));
+        adminTab.classList.add('active');
+        renderResultPublicationControl();
+        currentTab = 'admin';
+        return;
+      }
+
       // Pre-fill student regno and DOB in the Results view inputs
       document.getElementById("res_regno").value = currentUser.regno || currentUser.regNo || "";
       document.getElementById("res_dob").value = currentUser.dob || currentUser.password || "";
@@ -2336,7 +2406,28 @@
       } else if (tabName === 'test') {
         renderTestView();
         document.getElementById("testView").classList.add("active");
+      } else if (tabName === 'admin' && currentUser && currentUser.isAdmin) {
+        renderResultPublicationControl();
+        document.getElementById("adminView").classList.add("active");
       }
+    }
+
+    function areResultsPublished() {
+      return localStorage.getItem(RESULT_PUBLISH_STORAGE_KEY) !== "false";
+    }
+
+    function renderResultPublicationControl() {
+      const isPublished = areResultsPublished();
+      const toggle = document.getElementById("resultPublishToggle");
+      const status = document.getElementById("resultPublishStatus");
+      toggle.checked = isPublished;
+      status.textContent = isPublished ? "Results are published." : "Results are not published.";
+      status.classList.toggle("unpublished", !isPublished);
+    }
+
+    function setResultPublicationStatus(isPublished) {
+      localStorage.setItem(RESULT_PUBLISH_STORAGE_KEY, String(isPublished));
+      renderResultPublicationControl();
     }
 
     // Render Basic Profile Details (Populated directly from Google Sheet 1)
@@ -2402,6 +2493,12 @@
       errorBox.classList.remove('show');
       infoBox.innerHTML = '';
       marksBox.innerHTML = '';
+
+      if (!areResultsPublished()) {
+        errorBox.textContent = "The result is not published yet. Please contact the admin.";
+        errorBox.classList.add('show');
+        return;
+      }
 
       if (!regno || !isValidDOBStructure(dobInput)) {
         errorBox.textContent = "Please enter Registration Number and DOB in dd-mm-yyyy or dd/mm/yyyy format.";
@@ -2590,6 +2687,7 @@
       currentUser = null;
       sessionStorage.removeItem("itmec_user");
       document.getElementById("portalNavTabs").style.display = "none";
+      document.getElementById("tabBtn_admin").style.display = "none";
 
       document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
       document.getElementById("loginView").classList.add("active");
