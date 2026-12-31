@@ -2,859 +2,2865 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>About - Mailam Engineering College</title>
-  <!-- ✅ Favicon -->
+  <title>About - Mailam Engineering College | Department of IT</title>
   <link rel="icon" href="p.png" type="image/png" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800;900&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
-  <style>
+  <meta name="description" content="About the Department of Information Technology, Mailam Engineering College — leadership, vision, mission, PEOs, R&D clubs, facilities, and academic journey." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Righteous&family=Sora:wght@500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 
-     :root {
-      --bg-deep: #0a0e17;
-      --bg-card: #111827;
-      --bg-elevated: #1a2234;
-      --border: rgba(99, 102, 241, 0.2);
-      --accent: #6366f1;
-      --accent-glow: rgba(99, 102, 241, 0.4);
-      --accent-cyan: #22d3ee;
-      --accent-amber: #fbbf24;
-      --text: #e5e7eb;
-      --text-muted: #9ca3af;
+  <style>
+    /* =========================================================
+       DESIGN SYSTEM — Midnight Emerald, Champagne Gold & Ivory
+       ========================================================= */
+    :root {
+      --emerald-950: #04110f;
+      --emerald-900: #071d19;
+      --emerald-850: #0a2621;
+      --emerald-800: #0e322b;
+      --emerald-700: #14453c;
+
+      --ivory-50: #fafaf7;
+      --ivory-100: #f3f4ef;
+      --ivory-200: #e6e8e0;
+      --white: #ffffff;
+
+      --gold-300: #f5df9c;
+      --gold-400: #e5be5c;
+      --gold-500: #cfa037;
+      --gold-600: #a87d21;
+      --jade-400: #34d399;
+      --jade-500: #10b981;
+      --jade-600: #059669;
+      --teal-400: #2dd4bf;
+
+      --text-on-dark: #f4f6f3;
+      --text-on-dark-muted: #9eb5ae;
+      --text-on-light: #0d1f1c;
+      --text-on-light-muted: #49605b;
+      --text-muted: #9eb5ae;
+
+      --border-dark: rgba(229, 190, 92, 0.16);
+      --border-dark-subtle: rgba(255, 255, 255, 0.08);
+      --border-light: #dfe4de;
+      --shadow-sm: 0 4px 16px rgba(4, 17, 15, 0.06);
+      --shadow-md: 0 12px 32px rgba(4, 17, 15, 0.1);
+      --shadow-lg: 0 24px 60px rgba(4, 17, 15, 0.16);
+      --shadow-gold: 0 10px 30px rgba(207, 160, 55, 0.25);
+
+      --container: 1240px;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+      --font-display: 'Sora', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
-    html, body {
+    html {
+      scroll-behavior: smooth;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
       margin: 0;
       padding: 0;
       max-width: 100%;
       overflow-x: hidden;
-      font-family: 'Outfit', system-ui, sans-serif;
-      background: var(--bg-deep);
-      color: var(--text);
-      min-height: 100vh;
+      font-family: var(--font-body);
+      background: var(--ivory-50);
+      color: var(--text-on-light);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
-    body {
-      background: 
-        radial-gradient(ellipse 120% 80% at 50% -20%, rgba(99, 102, 241, 0.15), transparent 50%),
-        radial-gradient(ellipse 80% 60% at 100% 50%, rgba(34, 211, 238, 0.08), transparent 40%),
-        radial-gradient(ellipse 80% 60% at 0% 80%, rgba(251, 191, 36, 0.06), transparent 40%),
-        var(--bg-deep);
-    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button { font-family: inherit; }
 
-    .header {
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
       position: relative;
+      z-index: 2;
+    }
+
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: var(--emerald-950); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--gold-500), var(--jade-600));
+      border-radius: 999px;
+      border: 2px solid var(--emerald-950);
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--jade-400), var(--gold-400), var(--gold-300));
+      z-index: 2000;
+      box-shadow: 0 0 12px rgba(229, 190, 92, 0.55);
+      transition: width 0.08s linear;
+    }
+
+    /* =========================================================
+       PRELOADER
+       ========================================================= */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, var(--emerald-850), var(--emerald-950) 70%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      z-index: 9999;
+      transition: opacity 0.55s var(--ease-out), visibility 0.55s var(--ease-out);
+    }
+    #loading-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loader-emblem {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      display: grid;
+      place-items: center;
+    }
+    .loader-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(229, 190, 92, 0.16);
+      border-top-color: var(--gold-400);
+      border-right-color: var(--jade-400);
+      animation: spin 1.15s cubic-bezier(0.5, 0.15, 0.5, 0.85) infinite;
+    }
+    .loader-emblem img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 14px rgba(229, 190, 92, 0.45));
+      animation: pulseScale 1.8s ease-in-out infinite;
+    }
+    .loader-text {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+    }
+    .loader-bar {
+      width: 180px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .loader-bar span {
+      display: block;
+      height: 100%;
+      width: 40%;
+      background: linear-gradient(90deg, var(--jade-400), var(--gold-400));
+      animation: loadSlide 1.1s ease-in-out infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulseScale {
+      0%, 100% { transform: scale(0.95); opacity: 0.85; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+    @keyframes loadSlide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(350%); }
+    }
+
+    /* =========================================================
+       INSTITUTIONAL MASTHEAD (Centered Logo + Frameless Title)
+       ========================================================= */
+    .masthead {
+      background:
+        radial-gradient(ellipse 65% 95% at 50% 25%, rgba(16, 185, 129, 0.3), transparent 68%),
+        radial-gradient(ellipse 45% 60% at 50% 95%, rgba(52, 211, 153, 0.14), transparent 70%),
+        linear-gradient(180deg, #04110f 0%, #061a16 55%, var(--emerald-900) 100%);
+      border-bottom: 1px solid rgba(229, 190, 92, 0.22);
+      padding: 30px 24px 28px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .masthead::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(229, 190, 92, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(229, 190, 92, 0.045) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, #000 15%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, #000 15%, transparent 80%);
+      pointer-events: none;
+    }
+    .masthead::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: min(760px, 88%);
+      height: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, transparent, rgba(229, 190, 92, 0.7), rgba(52, 211, 153, 0.8), rgba(229, 190, 92, 0.7), transparent);
+      pointer-events: none;
+    }
+    .masthead-inner {
+      position: relative;
+      z-index: 1;
+      max-width: var(--container);
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(180deg, rgba(17, 24, 39, 0.95) 0%, rgba(10, 14, 23, 0.9) 100%);
-      border-bottom: 1px solid var(--border);
-      color: white;
-      padding: 50px 20px 40px;
-      text-align: center;
-      overflow: visible;
+      gap: 14px;
     }
-
-    .header::before {
+    .masthead-logo-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    .masthead-logo-wrap::before {
       content: '';
       position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.12), transparent 60%);
+      width: min(560px, 85%);
+      height: 90%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(229, 190, 92, 0.2), transparent 72%);
+      filter: blur(22px);
       pointer-events: none;
     }
-
     .logo {
+      position: relative;
+      z-index: 1;
       width: 150%;
       max-width: 620px;
       height: auto;
       margin-bottom: 15px;
-    }}
-
-
-    @media (max-width: 768px) {
-      .logo {
-        max-width: 90%;
-        margin-bottom: 16px;
-      }
+      object-fit: contain;
+      filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.48)) drop-shadow(0 0 18px rgba(229, 190, 92, 0.18));
+      animation: logoEntrance 0.9s var(--ease-out) both;
+    }
+    @keyframes logoEntrance {
+      from { opacity: 0; transform: translateY(-10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .dept-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: min(360px, 68%);
+    }
+    .dept-divider span.line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.78));
+    }
+    .dept-divider span.line.right {
+      background: linear-gradient(90deg, rgba(255, 215, 0, 0.78), transparent);
+    }
+    .dept-divider span.diamond {
+      width: 10px;
+      height: 10px;
+      background: linear-gradient(135deg, #fffbe6, #ffd700, #ff9900);
+      transform: rotate(45deg);
+      box-shadow: 0 0 14px rgba(255, 215, 0, 0.9), 0 0 28px rgba(255, 165, 0, 0.65);
+      animation: diamondPulse 2.6s ease-in-out infinite;
+    }
+    @keyframes diamondPulse {
+      0%, 100% { transform: rotate(45deg) scale(1); box-shadow: 0 0 12px rgba(255, 215, 0, 0.8), 0 0 24px rgba(255, 165, 0, 0.55); }
+      50% { transform: rotate(135deg) scale(1.28); box-shadow: 0 0 22px rgba(255, 248, 196, 1), 0 0 38px rgba(255, 193, 7, 0.9); }
     }
 
-    .college-name h2 {
-      font-size: clamp(14px, 3.5vw, 17px);
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      background: linear-gradient(135deg, #ced41d, #fbbf24, #e14090, #ced41d, #fff, #fbbf24, #22d3ee, #fbbf24, #a9b31f, #ced41d);
-      background-size: 200% auto;
-      color: transparent;
-      background-clip: text;
-      -webkit-background-clip: text;
-      animation: sparkle 3s linear infinite, glow 2.5s ease-in-out infinite;
-      margin: 0;
+    /* Frameless Sparkling Department Title */
+    .dept-banner {
       position: relative;
-      z-index: 1;
-    }
-
-    @keyframes sparkle {
-      0% { background-position: 0% center; }
-      100% { background-position: 200% center; }
-    }
-
-    @keyframes glow {
-      0%, 100% { filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.5)); }
-      50% { filter: drop-shadow(0 0 16px rgba(34, 211, 238, 0.6)); }
-    }
-
-    .menu-toggle {
-      position: absolute;
-      left: 20px;
-      top: 195px;
-      z-index: 1001;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 12px 4px;
       background: transparent;
       border: none;
-      color: white;
-      font-size: 24px;
-      cursor: pointer;
-      padding: 0;
-      margin: 0;
+      max-width: min(560px, 94%);
+    }
+    .dept-sparkle {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      z-index: 3;
+      background: radial-gradient(circle, #ffffff 0%, #ffe57f 45%, transparent 72%);
+      clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+      filter: drop-shadow(0 0 6px #ffd700) drop-shadow(0 0 12px #fff8c4);
+      opacity: 0;
+      animation: sparkleTwinkle 2.6s ease-in-out infinite;
+    }
+    .dept-sparkle.cyan {
+      background: radial-gradient(circle, #ffffff 0%, #7ef9ff 50%, transparent 75%);
+      filter: drop-shadow(0 0 6px #38f9ff) drop-shadow(0 0 12px #ffffff);
+    }
+    .dept-sparkle.s1 { top: -8px; left: 8%; width: 15px; height: 15px; animation-delay: 0s; animation-duration: 2.3s; }
+    .dept-sparkle.s2 { top: 14%; right: -9px; width: 16px; height: 16px; animation-delay: 0.55s; animation-duration: 2.8s; }
+    .dept-sparkle.s3 { bottom: -7px; left: 22%; width: 12px; height: 12px; animation-delay: 1.1s; animation-duration: 2.2s; }
+    .dept-sparkle.s4 { top: -9px; right: 20%; width: 13px; height: 13px; animation-delay: 1.6s; animation-duration: 2.6s; }
+    .dept-sparkle.s5 { bottom: 16%; left: -8px; width: 14px; height: 14px; animation-delay: 0.85s; animation-duration: 2.5s; }
+    .dept-sparkle.s6 { bottom: -8px; right: 10%; width: 14px; height: 14px; animation-delay: 1.9s; animation-duration: 2.4s; }
+    .dept-sparkle.s7 { top: 18%; left: 42%; width: 10px; height: 10px; animation-delay: 0.35s; animation-duration: 1.9s; }
+    .dept-sparkle.s8 { bottom: 24%; right: 34%; width: 11px; height: 11px; animation-delay: 1.35s; animation-duration: 2.1s; }
+    @keyframes sparkleTwinkle {
+      0%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+      45% { opacity: 1; transform: scale(1.15) rotate(45deg); }
+      60% { opacity: 0.7; transform: scale(0.85) rotate(90deg); }
+    }
+    .sparkle-particle {
+      position: absolute;
+      pointer-events: none;
+      z-index: 2;
+      border-radius: 50%;
+      background: #fff8c4;
+      box-shadow: 0 0 8px #ffd700, 0 0 14px rgba(255, 215, 0, 0.8);
+      animation: glitterPop var(--dur, 1.8s) ease-out forwards;
+    }
+    .sparkle-particle.star {
       border-radius: 0;
-      width: auto;
-      height: auto;
-      line-height: 1;
-      transition: transform 0.2s, opacity 0.3s, visibility 0.3s;
-      display: none;
-      appearance: none;
-      -webkit-appearance: none;
-      font-weight: normal;
-      opacity: 1;
-      visibility: visible;
+      background: #ffffff;
+      clip-path: polygon(50% 0%, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0% 50%, 37% 37%);
     }
-
-    .menu-toggle:hover {
-      transform: scale(1.1);
+    @keyframes glitterPop {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.2) rotate(0deg); }
+      35% { opacity: 1; transform: translate(var(--dx, 0px), calc(var(--dy, -16px) * 0.4)) scale(1.15) rotate(45deg); }
+      100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, -28px)) scale(0.1) rotate(110deg); }
     }
-
-    .menu-toggle:active {
-      transform: scale(0.95);
-    }
-
-    .navbar.active ~ .menu-toggle,
-    .navbar.active + .menu-toggle {
-      opacity: 0.5;
-    }
-
-    .navbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 4px;
-      padding: 12px 20px;
-      position: sticky;
-      top: 0;
-      z-index: 999;
-      background: rgba(17, 24, 39, 0.85);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
-    }
-
-    .navbar a {
+    .dept-title {
       position: relative;
-      padding: 10px 16px;
-      color: var(--text-muted);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.9rem;
-      border-radius: 10px;
-      transition: color 0.2s, transform 0.2s, box-shadow 0.2s;
+      z-index: 2;
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(0.84rem, 1.3vw, 1.05rem);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: clamp(0.05em, 0.12vw, 0.1em);
+      text-transform: uppercase;
+      background: linear-gradient(110deg, #ffd700 0%, #fff9d6 14%, #ff9900 28%, #ffffff 42%, #ffe066 56%, #6ef3ff 68%, #ffd700 82%, #fff9d6 92%, #ffd700 100%);
+      background-size: 260% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: deptSparkleText 3.8s linear infinite, deptGlowBreath 2.6s ease-in-out infinite;
+    }
+    @keyframes deptSparkleText {
+      0% { background-position: 0% center; }
+      100% { background-position: 260% center; }
+    }
+    @keyframes deptGlowBreath {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.65)) drop-shadow(0 2px 10px rgba(4, 17, 15, 0.9)); }
+      50% { filter: drop-shadow(0 0 18px rgba(255, 232, 120, 0.95)) drop-shadow(0 0 32px rgba(255, 165, 0, 0.65)); }
+    }
+    .dept-underline {
+      position: relative;
+      z-index: 2;
+      width: min(280px, 82%);
+      height: 3px;
+      margin-top: 8px;
+      border-radius: 999px;
+      background: rgba(255, 215, 0, 0.22);
       overflow: hidden;
     }
-
-    .navbar a::before {
+    .dept-underline::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(34, 211, 238, 0.1));
-      opacity: 0;
+      width: 48%;
       border-radius: inherit;
-      transition: opacity 0.25s;
+      background: linear-gradient(90deg, transparent, #ff9900, #fffbe6, #ffd700, #6ef3ff, transparent);
+      box-shadow: 0 0 14px rgba(255, 215, 0, 0.95);
+      animation: railSpark 2.3s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+    @keyframes railSpark {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(250%); }
     }
 
+    /* =========================================================
+       STICKY GLASS NAVBAR (Menu Only, Right-Aligned)
+       ========================================================= */
+    .site-nav-shell {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(7, 29, 25, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(229, 190, 92, 0.14);
+      transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .site-nav-shell.scrolled {
+      background: rgba(4, 17, 15, 0.94);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+      border-bottom-color: rgba(229, 190, 92, 0.25);
+    }
+    .site-nav-shell.menu-open {
+      z-index: 1250;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .nav-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+    }
+    .navbar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .navbar a {
+      position: relative;
+      padding: 8px 11px;
+      color: rgba(244, 246, 243, 0.78);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
     .navbar a::after {
       content: '';
       position: absolute;
       left: 50%;
-      bottom: 6px;
+      bottom: 4px;
       width: 0;
       height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-cyan));
-      border-radius: 2px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--gold-400), var(--jade-400));
       transform: translateX(-50%);
-      transition: width 0.3s ease;
-      box-shadow: 0 0 12px var(--accent-glow);
+      transition: width 0.28s var(--ease-out);
+    }
+    .navbar a:hover,
+    .navbar a:focus-visible,
+    .navbar a.active {
+      color: #ffffff;
+    }
+    .navbar a:hover::after,
+    .navbar a:focus-visible::after,
+    .navbar a.active::after {
+      width: calc(100% - 20px);
+    }
+    .navbar a.nav-cta {
+      margin-left: 8px;
+      padding: 8px 15px;
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+      color: var(--emerald-950);
+      font-weight: 700;
+      border-radius: 999px;
+      box-shadow: 0 4px 16px rgba(207, 160, 55, 0.28);
+    }
+    .navbar a.nav-cta::after { display: none; }
+    .navbar a.nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(229, 190, 92, 0.42);
+      color: var(--emerald-950);
+    }
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid rgba(229, 190, 92, 0.35);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--gold-300);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .drawer-header { display: none; }
+    .nav-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 17, 15, 0.72);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      z-index: 1100;
+    }
+    .nav-backdrop.active { opacity: 1; visibility: visible; }
+
+    /* =========================================================
+       WEB CONNECTING CANVAS & SHARED SECTIONS
+       ========================================================= */
+    .web-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
     }
 
-    .navbar a:hover,
-    .navbar a:focus-visible {
-      color: #fff;
+    .section {
+      position: relative;
+      padding: 90px 0;
+      overflow: hidden;
+    }
+    .section-light {
+      background: var(--ivory-50);
+      color: var(--text-on-light);
+    }
+    .section-white {
+      background: var(--white);
+      color: var(--text-on-light);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .section-dark {
+      background:
+        radial-gradient(ellipse 80% 50% at 85% 0%, rgba(229, 190, 92, 0.09), transparent 55%),
+        radial-gradient(ellipse 70% 60% at 0% 100%, rgba(16, 185, 129, 0.12), transparent 60%),
+        linear-gradient(180deg, var(--emerald-950) 0%, var(--emerald-900) 100%);
+      color: var(--text-on-dark);
+    }
+    .section-dark-grid::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent);
+      -webkit-mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent);
+      pointer-events: none;
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 52px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-600);
+      margin-bottom: 14px;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--gold-500), var(--jade-500));
+    }
+    .section-dark .eyebrow { color: var(--gold-300); }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.5vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin: 0 0 16px;
+    }
+    .section-dark .section-title { color: #ffffff; }
+    .section-desc {
+      font-size: 1.02rem;
+      color: var(--text-on-light-muted);
+      margin: 0;
+      line-height: 1.72;
+    }
+    .section-dark .section-desc { color: var(--text-on-dark-muted); }
+
+    /* Buttons */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      overflow: hidden;
+      transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out), background 0.28s ease;
+    }
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.6s var(--ease-out);
+    }
+    .btn:hover::before { left: 150%; }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+      color: var(--emerald-950);
+      box-shadow: var(--shadow-gold);
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(229, 190, 92, 0.42); }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(244, 246, 243, 0.24);
+      color: #ffffff;
+    }
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--gold-400);
       transform: translateY(-2px);
     }
 
-    .navbar a:hover::before,
-    .navbar a:focus-visible::before { opacity: 1; }
-    .navbar a:hover::after,
-    .navbar a:focus-visible::after { width: 70%; }
-
-    @media (max-width: 768px) {
-      .navbar {
-        display: none;
-        flex-direction: column;
-        position: fixed;
-        left: 0;
-        top: 0;
-        height: 100vh;
-        width: 75%;
-        max-width: 280px;
-        background: rgba(10, 14, 23, 0.98);
-        backdrop-filter: blur(16px);
-        padding: 80px 16px 16px;
-        z-index: 1000;
-        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.5);
-        border-right: 1px solid var(--border);
-        gap: 0;
-        overflow-y: auto;
-        animation: slideInLeft 0.3s ease-out;
-      }
-      .navbar.active {
-        display: flex;
-      }
-      .navbar a {
-        width: 100%;
-        text-align: left;
-        border: 1px solid var(--border);
-        margin: 6px 0;
-        padding: 12px 14px;
-        margin-left: 0;
-        font-size: 0.95rem;
-      }
-      
-      .menu-toggle {
-        display: block !important;
-      }
-      
-      .header {
-        padding: 40px 20px 35px;
-      }
-      
-      @keyframes slideInLeft {
-        from {
-          transform: translateX(-100%);
-        }
-        to {
-          transform: translateX(0);
-        }
-      }
+    /* =========================================================
+       ABOUT HERO — Split Editorial Banner
+       ========================================================= */
+    .about-hero {
+      position: relative;
+      background:
+        radial-gradient(ellipse 90% 70% at 15% 15%, rgba(20, 69, 60, 0.85), transparent 60%),
+        radial-gradient(ellipse 65% 55% at 88% 20%, rgba(207, 160, 55, 0.15), transparent 55%),
+        linear-gradient(160deg, var(--emerald-950) 0%, var(--emerald-900) 55%, #051815 100%);
+      color: var(--text-on-dark);
+      padding: 72px 0 84px;
+      overflow: hidden;
     }
-
-    @media (min-width: 769px) {
-      .menu-toggle { display: none !important; }
-      .navbar { display: flex !important; }
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(229, 190, 92, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(229, 190, 92, 0.05) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 30%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 30%, transparent 80%);
+      pointer-events: none;
     }
-
-    #loading-screen {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(10, 14, 23, 0.88);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 9999;
-      backdrop-filter: blur(8px);
-    }
-
-    .loader {
-      width: 60px;
-      height: 60px;
-      border: 6px solid var(--border);
-      border-top: 6px solid var(--accent);
+    .aurora-orb {
+      position: absolute;
       border-radius: 50%;
-      animation: spin 0.8s linear infinite;
+      filter: blur(85px);
+      pointer-events: none;
+      animation: floatOrb 12s ease-in-out infinite alternate;
     }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
+    .aurora-orb.one { width: 340px; height: 340px; background: rgba(16, 185, 129, 0.2); top: -90px; right: -60px; }
+    .aurora-orb.two { width: 280px; height: 280px; background: rgba(229, 190, 92, 0.14); bottom: -60px; left: -60px; animation-delay: -5s; }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(26px, -20px) scale(1.08); }
     }
-
-    .content-section {
-      max-width: 900px;
-      margin: 32px auto;
-      background: linear-gradient(180deg, rgba(26, 34, 52, 0.8), rgba(17, 24, 39, 0.9));
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px;
-      box-shadow: 
-        0 24px 48px rgba(0, 0, 0, 0.4),
-        0 0 0 1px rgba(99, 102, 241, 0.1),
-        inset 0 1px 0 rgba(255, 255, 255, 0.03);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    .about-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 48px;
+      align-items: center;
     }
-
-    .content-section:hover {
-      transform: translateY(-4px);
-      box-shadow: 
-        0 28px 56px rgba(0, 0, 0, 0.5),
-        0 0 0 1px rgba(99, 102, 241, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.6vw, 3.65rem);
+      font-weight: 800;
+      line-height: 1.09;
+      letter-spacing: -0.03em;
+      margin: 0 0 20px;
+      color: #ffffff;
     }
-
-    .content-section h2 {
-      margin: 0 0 18px;
-      font-size: 1.6rem;
-      font-weight: 600;
-      color: var(--text);
-      letter-spacing: 0.02em;
-      background: linear-gradient(135deg, var(--accent-cyan), var(--accent), var(--accent-cyan));
+    .hero-title .accent-gold {
+      background: linear-gradient(120deg, var(--gold-300) 0%, var(--gold-400) 45%, #fff3c9 75%, var(--gold-500) 100%);
       background-size: 200% auto;
       -webkit-background-clip: text;
       background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: headingGlow 3s ease-in-out infinite;
+      color: transparent;
+      animation: goldShimmer 6s linear infinite;
     }
-
-    .content-section h3 {
-      margin: 24px 0 12px;
-      font-size: 1.2rem;
+    @keyframes goldShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+    .hero-subtitle {
+      font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+      color: var(--text-on-dark-muted);
+      max-width: 580px;
+      margin: 0 0 28px;
+      line-height: 1.75;
+    }
+    .jump-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .jump-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
       font-weight: 600;
-      color: var(--accent-cyan);
-      text-shadow: 0 0 12px rgba(34, 211, 238, 0.3);
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(229, 190, 92, 0.28);
+      color: var(--gold-300);
+      transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
     }
-
-    .content-section p {
-      margin: 14px 0;
-      line-height: 1.8;
-      color: var(--text-muted);
-      font-size: 0.95rem;
+    .jump-pill:hover {
+      background: rgba(229, 190, 92, 0.16);
+      border-color: var(--gold-400);
+      transform: translateY(-2px);
+      color: #ffffff;
     }
-
-    .content-section ul {
-      margin: 14px 0;
-      padding-left: 24px;
+    .snapshot-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      padding: 12px;
+      background: linear-gradient(145deg, rgba(229, 190, 92, 0.26), rgba(52, 211, 153, 0.1) 50%, rgba(255, 255, 255, 0.06));
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out;
     }
-
-    .content-section li {
-      margin: 10px 0;
-      line-height: 1.7;
-      color: var(--text-muted);
-      font-size: 0.95rem;
+    .snapshot-inner {
+      border-radius: calc(var(--radius-xl) - 8px);
+      overflow: hidden;
+      background: #061815;
     }
-
-    @keyframes headingGlow {
-      0%, 100% {
-        filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.5));
-      }
-      50% {
-        filter: drop-shadow(0 0 16px rgba(34, 211, 238, 0.7));
-      }
+    .snapshot-img {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
     }
-
-    .hod-section {
-      text-align: center;
-      margin: 32px auto;
-      max-width: 900px;
-      background: linear-gradient(180deg, rgba(26, 34, 52, 0.8), rgba(17, 24, 39, 0.9));
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 40px 32px;
-      box-shadow: 
-        0 24px 48px rgba(0, 0, 0, 0.4),
-        0 0 0 1px rgba(99, 102, 241, 0.1),
-        inset 0 1px 0 rgba(255, 255, 255, 0.03);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .hod-section:hover {
-      transform: translateY(-4px);
-      box-shadow: 
-        0 28px 56px rgba(0, 0, 0, 0.5),
-        0 0 0 1px rgba(99, 102, 241, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    }
-
-    .hod-section img {
-      width: 230px;
-      height: 230px;
+    .snapshot-img img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
+      transition: transform 0.7s var(--ease-out);
+    }
+    .snapshot-card:hover .snapshot-img img { transform: scale(1.06); }
+    .snapshot-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, #061815 100%);
+    }
+    .snapshot-body {
+      padding: 18px 22px 24px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .snap-stat {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .snap-stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--gold-300);
+      line-height: 1.15;
+    }
+    .snap-stat span {
+      font-size: 0.75rem;
+      color: var(--text-on-dark-muted);
+    }
+
+    /* =========================================================
+       HOD LEADERSHIP SPOTLIGHT (Magazine Split)
+       ========================================================= */
+    .hod-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+      gap: 48px;
+      align-items: start;
+    }
+    .hod-portrait-wrap {
+      position: relative;
+      perspective: 1000px;
+    }
+    .hod-portrait-frame {
+      position: relative;
+      padding: 10px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(145deg, var(--gold-500), var(--emerald-800) 55%, var(--jade-500));
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.35s var(--ease-out);
+    }
+    .hod-portrait-inner {
+      border-radius: calc(var(--radius-xl) - 6px);
+      overflow: hidden;
+      background: var(--emerald-950);
+    }
+    .hod-portrait-inner img {
+      width: 100%;
+      aspect-ratio: 4 / 4.4;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: transform 0.6s var(--ease-out);
+    }
+    .hod-portrait-frame:hover img { transform: scale(1.03); }
+    .hod-badge-float {
+      position: absolute;
+      right: -12px;
+      bottom: 24px;
+      padding: 12px 18px;
       border-radius: 16px;
-      box-shadow: 
-        0 16px 40px rgba(34, 211, 238, 0.15),
-        0 0 0 2px var(--border);
-      border: 2px solid var(--accent-cyan);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background: linear-gradient(135deg, var(--emerald-950), var(--emerald-850));
+      border: 1px solid rgba(229, 190, 92, 0.45);
+      box-shadow: 0 14px 32px rgba(4, 17, 15, 0.35);
+      color: #fff;
+      text-align: center;
     }
-
-    .hod-section img:hover {
-      transform: scale(1.05);
-      box-shadow: 
-        0 20px 50px rgba(34, 211, 238, 0.25),
-        0 0 0 2px var(--accent);
-    }
-
-    .hod-section h3 {
-      margin: 20px 0 8px;
+    .hod-badge-float strong {
+      display: block;
+      font-family: var(--font-display);
       font-size: 1.4rem;
-      font-weight: 600;
-      color: var(--text);
-      font-family: 'Outfit', system-ui, sans-serif;
-      letter-spacing: 0;
+      color: var(--gold-300);
+      line-height: 1.1;
     }
-
-    .hod-section h4 {
-      margin: 0 0 12px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #22d3ee;
-      letter-spacing: 0;
-      font-family: 'Outfit', system-ui, sans-serif;
+    .hod-badge-float span {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-on-dark-muted);
     }
-
-    .hod-section p {
-      margin: 14px 0;
+    .hod-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    /* =========================================================
+       HOD LEADERSHIP SPOTLIGHT (Existing Dark Emerald Theme)
+       ========================================================= */
+    #hod { border-bottom: 1px solid rgba(229, 190, 92, 0.16); }
+    .hod-role {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+    }
+    .hod-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+      font-weight: 800;
+      margin: 4px 0 0;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      text-shadow: 0 4px 22px rgba(4, 17, 15, 0.45);
+    }
+    .hod-bio {
+      margin: 0;
+      font-size: 0.98rem;
+      color: #d2e8df;
       line-height: 1.8;
-      color: var(--text-muted);
-      font-size: 0.95rem;
     }
-
-    footer {
-      background: linear-gradient(180deg, rgba(17, 24, 39, 0.95), rgba(10, 14, 23, 0.98));
-      color: var(--text);
+    .hod-quote {
+      position: relative;
+      padding: 20px 24px 20px 30px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(4, 30, 23, 0.52));
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      border-left: 4px solid #34d399;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-style: italic;
+      font-size: 0.96rem;
+      color: #ecfdf5;
+      line-height: 1.72;
+      box-shadow: 0 12px 32px rgba(4, 17, 15, 0.28);
+    }
+    .hod-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .hod-metric {
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.2), rgba(4, 30, 23, 0.65));
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      border-top: 3px solid #34d399;
+      border-radius: 16px;
+      padding: 18px 12px;
       text-align: center;
-      padding: 24px 20px 16px;
-      border-top: 1px solid var(--border);
-      margin-top: 40px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 10px 26px rgba(4, 17, 15, 0.3);
+      transition: transform 0.28s var(--ease-out), border-color 0.28s ease, box-shadow 0.28s ease;
     }
-
-    footer p {
-      margin: 8px 0;
-      font-size: 0.9rem;
-      color: var(--text-muted);
+    .hod-metric:hover {
+      transform: translateY(-5px);
+      border-top-color: var(--gold-400);
+      border-color: rgba(229, 190, 92, 0.55);
+      box-shadow: 0 16px 34px rgba(16, 185, 129, 0.25);
     }
-
-    .dev-credit {
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-muted);
-      margin: 12px 0 28px;
-      opacity: 0.9;
-    }
-
-    .dev-group {
-      margin: 0.25rem 0 0;
-      font-family: 'Outfit', cursive;
-      font-size: 1.25rem;
-      letter-spacing: 0.06em;
-      background: linear-gradient(90deg, #22c55e, #f97316, #a855f7);
+    .metric-number {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff 0%, #a7f3d0 45%, var(--gold-300) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
     }
-
-    .achievement-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
-      margin: 24px 0;
-    }
-
-    .achievement-card {
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.1), rgba(99, 102, 241, 0.1));
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      text-align: center;
-      transition: all 0.3s ease;
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .achievement-card::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(34, 211, 238, 0.15) 0%, transparent 70%);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .achievement-card:hover {
-      transform: translateY(-8px) scale(1.02);
-      border-color: var(--accent-cyan);
-      box-shadow: 0 12px 32px rgba(34, 211, 238, 0.2), 0 0 24px rgba(99, 102, 241, 0.15);
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.15), rgba(99, 102, 241, 0.15));
-    }
-
-    .achievement-card:hover::before { opacity: 1; }
-
-    .achievement-icon {
-      font-size: 2.5rem;
-      margin-bottom: 12px;
-      display: inline-block;
-      animation: iconBounce 2s ease-in-out infinite;
-    }
-
-    .achievement-card:hover .achievement-icon {
-      animation: iconSpinBounce 0.6s ease-in-out;
-    }
-
-    @keyframes iconBounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-
-    @keyframes iconSpinBounce {
-      0% { transform: scale(1) rotate(0deg); }
-      50% { transform: scale(1.2) rotate(180deg); }
-      100% { transform: scale(1) rotate(360deg); }
-    }
-
-    .achievement-title {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--accent-cyan);
-      margin: 12px 0 8px;
-      font-family: 'Montserrat', sans-serif;
-    }
-
-    .achievement-text {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    .highlights-section {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(34, 211, 238, 0.1));
-      border-left: 4px solid var(--accent-cyan);
-      padding: 20px;
-      margin: 20px 0;
-      border-radius: 8px;
-      transition: all 0.3s ease;
-    }
-
-    .highlights-section:hover {
-      border-left-color: var(--accent-amber);
-      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.15);
-      transform: translateX(4px);
-    }
-
-    .highlights-section strong {
-      color: var(--accent-amber);
-      font-size: 1.05rem;
-    }
-
-    .quality-metrics {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 16px;
-      margin: 24px 0;
-    }
-
-    .metric-box {
-      background: linear-gradient(180deg, rgba(26, 34, 52, 0.8), rgba(17, 24, 39, 0.9));
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      text-align: center;
-      transition: all 0.3s ease;
-    }
-
-    .metric-box:hover {
-      transform: translateY(-6px);
-      border-color: var(--accent);
-      box-shadow: 0 12px 28px rgba(99, 102, 241, 0.2);
-    }
-
-    .metric-number {
-      font-size: 2.2rem;
-      font-weight: 700;
-      color: var(--accent-amber);
-      font-family: 'Playfair Display', serif;
-    }
-
     .metric-label {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 8px;
-      font-weight: 500;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #b7d7cb;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
-
-     footer {
-      background: rgba(17, 24, 39, 0.95);
-      border-top: 1px solid var(--border);
-      text-align: center;
+    .hod-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .hod-detail-card {
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.16), rgba(4, 30, 23, 0.62));
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      border-radius: var(--radius-md);
       padding: 20px;
-      font-size: 0.9rem;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 10px 28px rgba(4, 17, 15, 0.26);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .hod-detail-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(229, 190, 92, 0.55);
+      box-shadow: 0 18px 36px rgba(16, 185, 129, 0.22);
+    }
+    .hod-detail-card h4 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hod-detail-card h4 svg { width: 18px; height: 18px; color: var(--gold-300); flex-shrink: 0; }
+    .hod-detail-card p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: #c7e2d8;
+      line-height: 1.68;
     }
 
+    /* =========================================================
+       ABOUT STORY + INTERACTIVE VISION / MISSION / VALUES TABS
+       ========================================================= */
+    .story-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 44px;
+      align-items: start;
+    }
+    .story-copy h3 {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      color: #ffffff;
+      margin: 0 0 18px;
+    }
+    .story-copy p {
+      color: var(--text-on-dark-muted);
+      font-size: 0.97rem;
+      line-height: 1.82;
+      margin: 0 0 16px;
+    }
+    .story-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .story-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      color: var(--jade-400);
+    }
+    .vmv-panel {
+      background: linear-gradient(155deg, rgba(14, 50, 43, 0.75), rgba(4, 17, 15, 0.94));
+      border: 1px solid rgba(229, 190, 92, 0.25);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .vmv-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(4, 17, 15, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 24px;
+    }
+    .vmv-tab {
+      flex: 1;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-on-dark-muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.25s var(--ease-out);
+    }
+    .vmv-tab.active {
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+      color: var(--emerald-950);
+      box-shadow: 0 6px 18px rgba(207, 160, 55, 0.3);
+    }
+    .vmv-pane {
+      display: none;
+      animation: paneFade 0.35s var(--ease-out);
+    }
+    .vmv-pane.active { display: block; }
+    @keyframes paneFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .vmv-pane h4 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--gold-300);
+      margin: 0 0 14px;
+    }
+    .vmv-pane p {
+      color: var(--text-on-dark-muted);
+      font-size: 0.96rem;
+      line-height: 1.8;
+      margin: 0 0 16px;
+    }
+    .mission-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mission-list li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.9rem;
+      color: var(--text-on-dark-muted);
+      line-height: 1.6;
+    }
+    .mission-list li span.num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: rgba(229, 190, 92, 0.16);
+      color: var(--gold-300);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .value-pill {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(229, 190, 92, 0.18);
+    }
+    .value-pill strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .value-pill span {
+      font-size: 0.8rem;
+      color: var(--text-on-dark-muted);
+      line-height: 1.5;
+    }
+
+    /* =========================================================
+       PROGRAM EDUCATIONAL OBJECTIVES (PEOs & POs) — NEW
+       ========================================================= */
+    .peo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .peo-card {
+      position: relative;
+      background: var(--ivory-50);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      overflow: hidden;
+      transition: transform 0.32s var(--ease-out), box-shadow 0.32s ease, border-color 0.32s ease;
+    }
+    .peo-card::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--emerald-800), var(--gold-500));
+    }
+    .peo-card:hover {
+      background: var(--white);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(207, 160, 55, 0.5);
+    }
+    .peo-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(14, 50, 43, 0.08);
+      color: var(--emerald-850);
+      margin-bottom: 16px;
+    }
+    .peo-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin: 0 0 12px;
+      color: var(--text-on-light);
+    }
+    .peo-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-on-light-muted);
+      line-height: 1.72;
+    }
+    .po-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .po-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--ivory-50);
+      border: 1px solid var(--border-light);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--emerald-900);
+    }
+    .po-item svg { width: 20px; height: 20px; color: var(--jade-600); flex-shrink: 0; }
+
+    /* =========================================================
+       ACHIEVEMENTS BENTO (Cursor Spotlight)
+       ========================================================= */
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .achievement-card {
+      position: relative;
+      padding: 30px 26px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(155deg, rgba(14, 50, 43, 0.72), rgba(6, 24, 21, 0.92));
+      border: 1px solid rgba(229, 190, 92, 0.16);
+      overflow: hidden;
+      transition: transform 0.35s var(--ease-out), border-color 0.35s ease, box-shadow 0.35s ease;
+      --mx: 50%;
+      --my: 50%;
+    }
+    .achievement-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(320px circle at var(--mx) var(--my), rgba(229, 190, 92, 0.16), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .achievement-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(229, 190, 92, 0.45);
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.36);
+    }
+    .achievement-card:hover::before { opacity: 1; }
+    .ach-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(229, 190, 92, 0.18), rgba(52, 211, 153, 0.1));
+      border: 1px solid rgba(229, 190, 92, 0.32);
+      color: var(--gold-300);
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+    .achievement-card:hover .ach-icon {
+      transform: scale(1.08) rotate(-3deg);
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+      color: var(--emerald-950);
+    }
+    .ach-icon svg { width: 23px; height: 23px; }
+    .achievement-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: #ffffff;
+      margin: 0 0 10px;
+    }
+    .achievement-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-on-dark-muted);
+      line-height: 1.68;
+    }
+
+    /* =========================================================
+       ACADEMIC JOURNEY TIMELINE (Year 1 → Year 4) — NEW
+       ========================================================= */
+    .timeline {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 12px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 30px;
+      left: 8%;
+      right: 8%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--emerald-800), var(--jade-500), var(--gold-500));
+      opacity: 0.45;
+      z-index: 0;
+    }
+    .timeline-step {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .step-node {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--emerald-900), var(--emerald-700));
+      border: 3px solid var(--ivory-50);
+      box-shadow: 0 0 0 2px var(--gold-500), 0 12px 26px rgba(4, 17, 15, 0.16);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--gold-300);
+      margin-bottom: 20px;
+      transition: transform 0.3s var(--ease-out);
+    }
+    .timeline-step:hover .step-node {
+      transform: scale(1.12);
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+      color: var(--emerald-950);
+    }
+    .step-card {
+      width: 100%;
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-sm);
+      flex: 1;
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .timeline-step:hover .step-card {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(207, 160, 55, 0.5);
+    }
+    .step-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      margin: 0 0 10px;
+      color: var(--text-on-light);
+    }
+    .step-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-on-light-muted);
+      line-height: 1.66;
+    }
+
+    /* =========================================================
+       DEPARTMENT CLUBS & R&D ECOSYSTEM — NEW
+       ========================================================= */
+    .clubs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .club-card {
+      position: relative;
+      padding: 32px 26px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(229, 190, 92, 0.2);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.32s var(--ease-out), border-color 0.32s ease, background 0.32s ease;
+    }
+    .club-card:hover {
+      transform: translateY(-6px);
+      background: rgba(14, 50, 43, 0.5);
+      border-color: var(--gold-400);
+    }
+    .club-badge {
+      width: fit-content;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: var(--jade-400);
+    }
+    .club-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin: 0;
+      color: #ffffff;
+    }
+    .club-card p {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--text-on-dark-muted);
+      line-height: 1.7;
+    }
+
+    /* =========================================================
+       FACILITIES GRID (6 Balanced Cards)
+       ========================================================= */
+    .facilities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .facility-card {
+      position: relative;
+      background: var(--ivory-50);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+      transition: transform 0.32s var(--ease-out), box-shadow 0.32s ease, border-color 0.32s ease, background 0.32s ease;
+    }
+    .facility-card::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--emerald-800), var(--jade-500), var(--gold-500));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.36s var(--ease-out);
+    }
+    .facility-card:hover {
+      background: var(--white);
+      transform: translateY(-6px);
+      border-color: rgba(207, 160, 55, 0.55);
+      box-shadow: var(--shadow-lg);
+    }
+    .facility-card:hover::after { transform: scaleX(1); }
+    .facility-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--emerald-900);
+      color: var(--gold-300);
+    }
+    .facility-icon svg { width: 22px; height: 22px; }
+    .facility-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      margin: 0;
+      color: var(--text-on-light);
+    }
+    .facility-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-on-light-muted);
+      line-height: 1.68;
+    }
+
+    /* =========================================================
+       INTERACTIVE FAQ ACCORDION — NEW
+       ========================================================= */
+    .faq-list {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .faq-item.open {
+      border-color: rgba(207, 160, 55, 0.65);
+      box-shadow: var(--shadow-md);
+    }
+    .faq-question {
+      width: 100%;
+      padding: 20px 24px;
+      border: none;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-on-light);
+      cursor: pointer;
+    }
+    .faq-toggle-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--ivory-100);
+      color: var(--emerald-900);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 1.2rem;
+      font-weight: 500;
+      transition: transform 0.3s var(--ease-out), background 0.25s ease, color 0.25s ease;
+    }
+    .faq-item.open .faq-toggle-icon {
+      transform: rotate(45deg);
+      background: var(--emerald-900);
+      color: var(--gold-300);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.38s var(--ease-out);
+    }
+    .faq-answer p {
+      margin: 0;
+      padding: 0 24px 22px;
+      font-size: 0.93rem;
+      color: var(--text-on-light-muted);
+      line-height: 1.72;
+    }
+
+    /* =========================================================
+       FOOTER (Developer Credits Only — Exact Requested Style)
+       ========================================================= */
+    .site-footer {
+      background: var(--emerald-950);
+      border-top: 1px solid rgba(229, 190, 92, 0.3);
+      padding: 36px 20px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
     .developer-credit {
       text-align: center;
       font-size: 13px;
-      color: var(--text-muted);
+      color: var(--text-muted, var(--text-on-dark-muted));
       margin: 12px 0 28px;
       opacity: 0.9;
+      position: relative;
+      z-index: 2;
     }
-
+    .developer-credit span { display: block; }
     .dev-group {
+      display: inline-block;
       margin: 0.25rem 0 0;
+      padding: 0;
+      border: none;
+      background: linear-gradient(90deg, #22c55e, #f97316, #a855f7);
       font-family: 'Pacifico', 'Righteous', cursive;
       font-size: 1.25rem;
       letter-spacing: 0.06em;
-      background: linear-gradient(90deg, #22c55e, #f97316, #a855f7);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
       text-shadow: 0 8px 30px rgba(15, 23, 42, 0.95);
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-out), filter 0.25s ease;
+    }
+    .dev-group:hover,
+    .dev-group:focus-visible {
+      transform: translateY(-2px) scale(1.05);
+      filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.45));
+      outline: none;
+    }
+
+    /* Admin Contact Modal */
+    .admin-modal {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(4, 17, 15, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 3200;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    .admin-modal.open { opacity: 1; visibility: visible; }
+    .admin-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      border-radius: 22px;
+      padding: 30px 26px 26px;
+      background: linear-gradient(160deg, rgba(14, 50, 43, 0.96), rgba(4, 17, 15, 0.98));
+      border: 1px solid rgba(229, 190, 92, 0.38);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      color: var(--text-on-dark);
+      transform: translateY(16px) scale(0.96);
+      transition: transform 0.32s var(--ease-out);
+      text-align: center;
+    }
+    .admin-modal.open .admin-modal-card { transform: translateY(0) scale(1); }
+    .admin-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(229, 190, 92, 0.35);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--gold-300);
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .admin-modal-close:hover { background: var(--gold-400); color: var(--emerald-950); transform: rotate(90deg); }
+    .admin-modal-brand {
+      display: inline-block;
+      margin: 0 0 4px;
+      font-family: 'Righteous', 'Pacifico', cursive;
+      font-size: 1.9rem;
+      letter-spacing: 0.06em;
+      background: linear-gradient(90deg, #22c55e, #f97316, #a855f7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .admin-modal-sub { margin: 0 0 22px; font-size: 0.86rem; color: var(--text-on-dark-muted); }
+    .admin-contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .admin-link-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 18px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: transform 0.25s var(--ease-out), border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .admin-link-card svg { width: 26px; height: 26px; }
+    .admin-link-card span.meta { font-size: 0.72rem; font-weight: 400; color: var(--text-on-dark-muted); }
+    .admin-link-card:hover { transform: translateY(-4px); }
+    .admin-link-card.email:hover { border-color: #f97316; background: rgba(249, 115, 22, 0.14); box-shadow: 0 10px 26px rgba(249, 115, 22, 0.22); }
+    .admin-link-card.email svg { color: #fb923c; }
+    .admin-link-card.whatsapp:hover { border-color: #22c55e; background: rgba(34, 197, 94, 0.14); box-shadow: 0 10px 26px rgba(34, 197, 94, 0.22); }
+    .admin-link-card.whatsapp svg { color: #4ade80; }
+    .admin-link-card.instagram:hover { border-color: #e879f9; background: rgba(232, 121, 249, 0.14); box-shadow: 0 10px 26px rgba(232, 121, 249, 0.22); }
+    .admin-link-card.instagram svg { color: #f472b6; }
+    .admin-link-card.linkedin:hover { border-color: #38bdf8; background: rgba(56, 189, 248, 0.14); box-shadow: 0 10px 26px rgba(56, 189, 248, 0.22); }
+    .admin-link-card.linkedin svg { color: #38bdf8; }
+
+    /* Back to Top Progress Ring */
+    .back-to-top {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--emerald-900);
+      border: none;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      z-index: 900;
+      box-shadow: 0 10px 28px rgba(4, 17, 15, 0.35);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px);
+      transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s var(--ease-out);
+    }
+    .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-to-top:hover { transform: translateY(-4px); }
+    .back-to-top svg.progress-ring { position: absolute; inset: 0; width: 50px; height: 50px; transform: rotate(-90deg); }
+    .back-to-top svg.progress-ring circle.bg { fill: none; stroke: rgba(255, 255, 255, 0.14); stroke-width: 3; }
+    .back-to-top svg.progress-ring circle.fg { fill: none; stroke: var(--gold-400); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 138.2; stroke-dashoffset: 138.2; transition: stroke-dashoffset 0.12s linear; }
+    .back-to-top .arrow { position: relative; color: var(--gold-300); width: 18px; height: 18px; }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.72s var(--ease-out), transform 0.72s var(--ease-out);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+
+    /* =========================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================= */
+    @media (max-width: 1180px) {
+      .navbar a { padding: 8px 8px; font-size: 0.78rem; }
+      .navbar a.nav-cta { padding: 7px 12px; }
+      .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .timeline::before { display: none; }
+    }
+    @media (max-width: 1024px) {
+      .site-nav-shell {
+        background: rgba(7, 29, 25, 0.97);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+      .site-nav-shell.scrolled { background: rgba(4, 17, 15, 0.98); }
+      .menu-toggle { display: inline-flex; }
+      .navbar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100vh;
+        height: 100dvh;
+        width: min(320px, 84vw);
+        background: linear-gradient(180deg, #04110f 0%, #071d19 100%);
+        border-left: 1px solid rgba(229, 190, 92, 0.28);
+        box-shadow: -14px 0 44px rgba(0, 0, 0, 0.65);
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        padding: 20px;
+        gap: 6px;
+        z-index: 1300;
+        overflow-y: auto;
+        transform: translateX(100%);
+        visibility: hidden;
+        pointer-events: none;
+        transition: transform 0.34s var(--ease-out), visibility 0.34s var(--ease-out);
+      }
+      .navbar.active { transform: translateX(0); visibility: visible; pointer-events: auto; }
+      .drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 4px 16px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid rgba(229, 190, 92, 0.18);
+      }
+      .drawer-header strong { font-family: var(--font-display); color: var(--gold-300); font-size: 0.92rem; }
+      .drawer-close {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid rgba(229, 190, 92, 0.35);
+        background: transparent;
+        color: var(--gold-300);
+        font-size: 18px;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+      }
+      .navbar a { padding: 12px 14px; font-size: 0.94rem; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.05); }
+      .navbar a:hover, .navbar a.active { background: rgba(229, 190, 92, 0.12); border-color: rgba(229, 190, 92, 0.28); }
+      .navbar a::after { display: none; }
+      .navbar a.nav-cta { margin: 10px 0 0; text-align: center; justify-content: center; }
+
+      .about-hero-grid,
+      .hod-layout,
+      .story-grid { grid-template-columns: 1fr; gap: 38px; }
+      .hod-portrait-wrap { max-width: 380px; margin: 0 auto; width: 100%; }
+      .peo-grid,
+      .achievement-grid,
+      .clubs-grid,
+      .facilities-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .clubs-grid .club-card:last-child,
+      .peo-grid .peo-card:last-child { grid-column: span 2; }
+      .po-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .masthead { padding: 22px 16px 20px; }
+      .dept-banner { padding: 4px 8px 2px; max-width: 96%; }
+      .dept-title { font-size: clamp(0.76rem, 3vw, 0.94rem); letter-spacing: 0.07em; }
+      .about-hero { padding: 48px 0 60px; }
+      .section { padding: 66px 0; }
+      .hod-metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hod-detail-grid,
+      .peo-grid,
+      .achievement-grid,
+      .timeline,
+      .clubs-grid,
+      .facilities-grid,
+      .po-strip,
+      .values-grid,
+      .admin-contact-grid { grid-template-columns: 1fr; }
+      .clubs-grid .club-card:last-child,
+      .peo-grid .peo-card:last-child { grid-column: span 1; }
+      .hod-badge-float { right: 12px; bottom: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
 
-  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- 🔷 Header -->
-  <header class="header">
-    <img src="mecclg.png" alt="College Logo" class="logo">
-    <div class="college-name">
-      <h2>DEPARTMENT OF INFORMATION TECHNOLOGY</h2>
+  <!-- Preloader -->
+  <div id="loading-screen" aria-hidden="true">
+    <div class="loader-emblem">
+      <div class="loader-ring"></div>
+      <img src="p.png" alt="" />
+    </div>
+    <div class="loader-text">About ITMEC</div>
+    <div class="loader-bar"><span></span></div>
+  </div>
+
+  <!-- Institutional Masthead (Centered Logo + Frameless Sparkling Title) -->
+  <div class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-logo-wrap">
+        <img src="mecclg.png" alt="Mailam Engineering College Logo" class="logo" />
+      </div>
+      <div class="dept-divider" aria-hidden="true">
+        <span class="line"></span>
+        <span class="diamond"></span>
+        <span class="line right"></span>
+      </div>
+      <div class="dept-banner" id="deptBanner">
+        <span class="dept-sparkle s1" aria-hidden="true"></span>
+        <span class="dept-sparkle s2 cyan" aria-hidden="true"></span>
+        <span class="dept-sparkle s3" aria-hidden="true"></span>
+        <span class="dept-sparkle s4" aria-hidden="true"></span>
+        <span class="dept-sparkle s5 cyan" aria-hidden="true"></span>
+        <span class="dept-sparkle s6" aria-hidden="true"></span>
+        <span class="dept-sparkle s7" aria-hidden="true"></span>
+        <span class="dept-sparkle s8 cyan" aria-hidden="true"></span>
+        <h2 class="dept-title">Department of Information Technology</h2>
+        <div class="dept-underline" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Glass Navigation (Menu Only) -->
+  <div class="site-nav-shell" id="siteNav">
+    <div class="nav-inner">
+      <nav class="navbar" id="navbar" aria-label="Main Navigation">
+        <div class="drawer-header">
+          <strong>Navigation</strong>
+          <button type="button" class="drawer-close" id="drawerClose" aria-label="Close Menu">&times;</button>
+        </div>
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="events.html">Events</a>
+        <a href="news.html">News</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="eventsregister.html">Events Register</a>
+        <a href="faculty.html">Faculty</a>
+        <a href="notes.html">Notes</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="login.html" class="nav-cta">Student Login</a>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open Menu" aria-expanded="false" aria-controls="navbar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="nav-backdrop" id="navBackdrop"></div>
+
+  <!-- =========================================================
+       ABOUT HERO BANNER
+       ========================================================= -->
+  <header class="about-hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="aurora-orb one" aria-hidden="true"></div>
+    <div class="aurora-orb two" aria-hidden="true"></div>
+    <canvas class="web-canvas" data-web-theme="dark" data-hero="true" aria-hidden="true"></canvas>
+
+    <div class="container">
+      <div class="about-hero-grid">
+        <div class="reveal visible">
+          <h1 class="hero-title">Shaping Future-Ready <span class="accent-gold">IT Leaders</span></h1>
+          <p class="hero-subtitle">
+            Discover our leadership, academic vision, research-driven student clubs, industry-aligned curriculum, and modern laboratories built to transform aspiring learners into confident technology innovators.
+          </p>
+          <div class="jump-pills">
+            <a href="#hod" class="jump-pill">HOD Desk</a>
+            <a href="#vision" class="jump-pill">Vision &amp; Mission</a>
+            <a href="#peos" class="jump-pill">PEOs &amp; Outcomes</a>
+            <a href="#roadmap" class="jump-pill">4-Year Journey</a>
+            <a href="#clubs" class="jump-pill">R&amp;D Clubs</a>
+            <a href="#facilities" class="jump-pill">Facilities</a>
+            <a href="#faq" class="jump-pill">FAQ</a>
+          </div>
+        </div>
+
+        <div class="snapshot-card reveal visible reveal-delay-2" id="snapshotTilt">
+          <div class="snapshot-inner">
+            <div class="snapshot-img">
+              <img src="download (3).jpeg" alt="Mailam Engineering College Campus" />
+            </div>
+            <div class="snapshot-body">
+              <div class="snap-stat">
+                <strong>95%+</strong>
+                <span>Placement Track Record</span>
+              </div>
+              <div class="snap-stat">
+                <strong>30+</strong>
+                <span>Experienced Faculty</span>
+              </div>
+              <div class="snap-stat">
+                <strong>3</strong>
+                <span>Active R&amp;D Clubs</span>
+              </div>
+              <div class="snap-stat">
+                <strong>6–8 LPA</strong>
+                <span>Avg Package Range</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
-  <!-- 🔷 Loading Screen -->
-  <div id="loading-screen">
-    <div class="loader"></div>
-  </div>
+  <main>
+    <!-- =========================================================
+         HOD LEADERSHIP SPOTLIGHT
+         HOD LEADERSHIP SPOTLIGHT (First Section)
+         ========================================================= -->
+    <section class="section section-dark section-dark-grid" id="hod">
+      <canvas class="web-canvas" data-web-theme="dark" aria-hidden="true"></canvas>
+      <canvas class="web-canvas" data-web-theme="dark" data-hero="true" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="section-head reveal">
+        <div class="section-head reveal visible">
+          <span class="eyebrow">Department Leadership</span>
+          <h2 class="section-title">From the HOD's Desk</h2>
+          <p class="section-desc">Guiding students and faculty toward academic excellence, impactful research, and global technology careers.</p>
+        </div>
 
-  <!-- 🔷 Navigation -->
-  <nav class="navbar" id="navbar">
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="events.html">Events</a>
-    <a href="news.html">News</a>
-    <a href="gallery.html">Gallery</a>
-    <a href="eventsregister.html">Events Register</a>
-    <a href="faculty.html">Faculty</a>
-    <a href="login.html">Student Login</a>
-    <a href="notes.html">Notes</a>
-    <a href="contact.html">Contact Us</a>
-  </nav>
-    <br>
-  <!-- 🔷 HOD Section -->
-  <div class="hod-section">
-    <img src="kalaimam.jpg" alt="HOD Photo">
-    <h3><u>Dr. S. KALAIVANY</u></h3>
-    <h4><strong>HEAD OF THE DEPARTMENT</strong></h4>
-    <p>
-      Under the visionary leadership of Dr. S. Kalaivany, the Department of Information Technology stands as a beacon of academic excellence and innovation. With over 20 years of distinguished experience in both academia and industry, Dr. Kalaivany has been instrumental in transforming the IT department into a premier institution for technology education.
-    </p>
+        <div class="hod-layout">
+          <div class="hod-portrait-wrap reveal">
+          <div class="hod-portrait-wrap reveal visible">
+            <div class="hod-portrait-frame">
+              <div class="hod-portrait-inner">
+                <img src="kalaimam.jpg" alt="Dr. S. Kalaivany - Head of the Department" />
+              </div>
+            </div>
+            <div class="hod-badge-float">
+              <strong>20+ Yrs</strong>
+              <span>Experience</span>
+            </div>
+          </div>
 
-    <div class="highlights-section">
-      <strong>🎓 Academic Credentials:</strong>
-      <p>Ph.D. in Computer Science, M.Tech in Software Engineering, B.E. in Information Technology with exceptional research contributions in AI, Machine Learning, and Cloud Computing.</p>
+          <div class="hod-info reveal reveal-delay-1">
+          <div class="hod-info reveal visible reveal-delay-1">
+            <div>
+              <span class="hod-role">Head of the Department · Information Technology</span>
+              <h3 class="hod-name">Dr. S. Kalaivany</h3>
+            </div>
+
+            <p class="hod-bio">
+              Under the visionary leadership of Dr. S. Kalaivany, the Department of Information Technology stands as a beacon of academic excellence and innovation. With over 20 years of distinguished experience in both academia and industry, Dr. Kalaivany has been instrumental in transforming the IT department into a premier institution for technology education.
+            </p>
+
+            <blockquote class="hod-quote">
+              “Our goal is not just to teach technology, but to empower every student to question, innovate, research, and build ethical solutions that create meaningful value for society.”
+            </blockquote>
+
+            <div class="hod-metrics-grid">
+              <div class="hod-metric">
+                <div class="metric-number" data-target="20" data-suffix="+">20+</div>
+                <div class="metric-label">Years Exp.</div>
+              </div>
+              <div class="hod-metric">
+                <div class="metric-number" data-target="500" data-suffix="+">500+</div>
+                <div class="metric-label">Mentored</div>
+              </div>
+              <div class="hod-metric">
+                <div class="metric-number" data-target="50" data-suffix="+">50+</div>
+                <div class="metric-label">Publications</div>
+              </div>
+              <div class="hod-metric">
+                <div class="metric-number" data-target="100" data-suffix="%">100%</div>
+                <div class="metric-label">Dedication</div>
+              </div>
+            </div>
+
+            <div class="hod-detail-grid">
+              <div class="hod-detail-card">
+                <h4>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                  Academic Credentials
+                </h4>
+                <p>Ph.D. in Computer Science, M.Tech in Software Engineering, B.E. in Information Technology with exceptional research contributions in AI, Machine Learning, and Cloud Computing.</p>
+              </div>
+              <div class="hod-detail-card">
+                <h4>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                  Key Contributions
+                </h4>
+                <p>Pioneering industry collaborations, establishing state-of-the-art research labs, fostering innovation through student projects, and implementing curriculum aligned with global IT standards.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABOUT HERO BANNER
+         ========================================================= -->
+    <section class="about-hero" style="border-bottom: 1px solid rgba(229, 190, 92, 0.16);">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="aurora-orb one" aria-hidden="true"></div>
+      <div class="aurora-orb two" aria-hidden="true"></div>
+      <canvas class="web-canvas" data-web-theme="dark" aria-hidden="true"></canvas>
+
+      <div class="container">
+        <div class="about-hero-grid">
+          <div class="reveal">
+            <h1 class="hero-title">Shaping Future-Ready <span class="accent-gold">IT Leaders</span></h1>
+            <p class="hero-subtitle">
+              Discover our leadership, academic vision, research-driven student clubs, industry-aligned curriculum, and modern laboratories built to transform aspiring learners into confident technology innovators.
+            </p>
+            <div class="jump-pills">
+              <a href="#hod" class="jump-pill">HOD Desk</a>
+              <a href="#vision" class="jump-pill">Vision &amp; Mission</a>
+              <a href="#peos" class="jump-pill">PEOs &amp; Outcomes</a>
+              <a href="#roadmap" class="jump-pill">4-Year Journey</a>
+              <a href="#clubs" class="jump-pill">R&amp;D Clubs</a>
+              <a href="#facilities" class="jump-pill">Facilities</a>
+              <a href="#faq" class="jump-pill">FAQ</a>
+            </div>
+          </div>
+
+          <div class="snapshot-card reveal reveal-delay-2" id="snapshotTilt">
+            <div class="snapshot-inner">
+              <div class="snapshot-img">
+                <img src="download (3).jpeg" alt="Mailam Engineering College Campus" />
+              </div>
+              <div class="snapshot-body">
+                <div class="snap-stat">
+                  <strong>95%+</strong>
+                  <span>Placement Track Record</span>
+                </div>
+                <div class="snap-stat">
+                  <strong>30+</strong>
+                  <span>Experienced Faculty</span>
+                </div>
+                <div class="snap-stat">
+                  <strong>3</strong>
+                  <span>Active R&amp;D Clubs</span>
+                </div>
+                <div class="snap-stat">
+                  <strong>6–8 LPA</strong>
+                  <span>Avg Package Range</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABOUT STORY + INTERACTIVE VISION / MISSION / VALUES TABS
+         ========================================================= -->
+    <section class="section section-dark section-dark-grid" id="vision">
+      <canvas class="web-canvas" data-web-theme="dark" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Who We Are</span>
+          <h2 class="section-title">About the Department of IT</h2>
+          <p class="section-desc">Bridging strong academic foundations with practical industry innovation to cultivate the technology leaders of tomorrow.</p>
+        </div>
+
+        <div class="story-grid">
+          <div class="story-copy reveal">
+            <h3>Built on Rigor, Innovation &amp; Impact</h3>
+            <p>The Department of Information Technology at Mailam Engineering College was established with a mission to produce world-class IT professionals equipped with cutting-edge technical knowledge and industry-relevant skills. Our department stands at the intersection of academic rigor and practical innovation, nurturing the technology leaders of tomorrow.</p>
+            <p>We offer a comprehensive, industry-aligned curriculum covering fundamental and advanced topics in programming, data structures, database management, networking, cybersecurity, artificial intelligence, and cloud computing. Our faculty members are highly experienced researchers, practitioners, and mentors actively engaged in groundbreaking research and consultancy projects with leading organizations.</p>
+            <p>State-of-the-art laboratories equipped with modern infrastructure, vibrant student clubs, regular technical seminars, hackathons, and industry collaborations ensure our students gain hands-on experience and stay at the cutting edge of technology trends.</p>
+            <div class="story-highlights">
+              <span class="story-chip">Outcome-Based Education</span>
+              <span class="story-chip">Active R&amp;D Culture</span>
+              <span class="story-chip">Industry Consultancy</span>
+              <span class="story-chip">Ethical Leadership</span>
+            </div>
+          </div>
+
+          <div class="vmv-panel reveal reveal-delay-1">
+            <div class="vmv-tabs" role="tablist" aria-label="Vision, Mission, and Values">
+              <button type="button" class="vmv-tab active" data-tab="tab-vision" role="tab" aria-selected="true">Our Vision</button>
+              <button type="button" class="vmv-tab" data-tab="tab-mission" role="tab" aria-selected="false">Our Mission</button>
+              <button type="button" class="vmv-tab" data-tab="tab-values" role="tab" aria-selected="false">Core Values</button>
+            </div>
+
+            <div class="vmv-pane active" id="tab-vision" role="tabpanel">
+              <h4>Our Vision</h4>
+              <p>To be a globally recognized center of excellence in Information Technology education, innovation, and research that drives technological advancement and creates a positive impact on society through ethical, responsible, and sustainable IT solutions.</p>
+              <div class="values-grid">
+                <div class="value-pill">
+                  <strong>Global Recognition</strong>
+                  <span>Benchmarking curriculum and research with global IT standards.</span>
+                </div>
+                <div class="value-pill">
+                  <strong>Sustainable Solutions</strong>
+                  <span>Responsible technology crafted for long-term societal impact.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="vmv-pane" id="tab-mission" role="tabpanel">
+              <h4>Our Mission</h4>
+              <ul class="mission-list">
+                <li><span class="num">01</span><span>To provide world-class technical education grounded in strong theoretical foundations and practical industry exposure.</span></li>
+                <li><span class="num">02</span><span>To foster a culture of innovation, creativity, and entrepreneurship that empowers students to develop transformative solutions.</span></li>
+                <li><span class="num">03</span><span>To develop ethical, responsible IT professionals committed to continuous learning, professional excellence, and societal welfare.</span></li>
+                <li><span class="num">04</span><span>To facilitate meaningful industry partnerships and knowledge transfer that bridge academia and practice.</span></li>
+              </ul>
+            </div>
+
+            <div class="vmv-pane" id="tab-values" role="tabpanel">
+              <h4>Core Values</h4>
+              <div class="values-grid">
+                <div class="value-pill"><strong>Academic Integrity</strong><span>Honesty, transparency, and rigor across every classroom and lab.</span></div>
+                <div class="value-pill"><strong>Innovation First</strong><span>Encouraging curiosity, experimentation, and bold prototyping.</span></div>
+                <div class="value-pill"><strong>Ethical Technology</strong><span>Building secure, fair, and human-centered software systems.</span></div>
+                <div class="value-pill"><strong>Lifelong Learning</strong><span>Staying adaptable across rapidly evolving tech ecosystems.</span></div>
+                <div class="value-pill"><strong>Collaborative Spirit</strong><span>Growing together through peer mentorship and club teamwork.</span></div>
+                <div class="value-pill"><strong>Societal Impact</strong><span>Applying computing skills to solve real community challenges.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PROGRAM EDUCATIONAL OBJECTIVES (PEOs & POs) — NEW
+         ========================================================= -->
+    <section class="section section-white" id="peos">
+      <canvas class="web-canvas" data-web-theme="light" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Academic Framework</span>
+          <h2 class="section-title">Program Educational Objectives</h2>
+          <p class="section-desc">Clear, measurable goals shaping what our IT graduates accomplish in industry, higher studies, and research.</p>
+        </div>
+
+        <div class="peo-grid">
+          <article class="peo-card reveal">
+            <span class="peo-tag">PEO · 01</span>
+            <h3>Technical Competence</h3>
+            <p>Graduates excel in computing careers by applying strong foundations in software engineering, data systems, networking, cloud, and AI to solve complex real-world problems.</p>
+          </article>
+          <article class="peo-card reveal reveal-delay-1">
+            <span class="peo-tag">PEO · 02</span>
+            <h3>Research &amp; Innovation</h3>
+            <p>Graduates pursue higher education, R&amp;D, and entrepreneurial ventures, contributing original publications, patents, and scalable digital products.</p>
+          </article>
+          <article class="peo-card reveal reveal-delay-2">
+            <span class="peo-tag">PEO · 03</span>
+            <h3>Leadership &amp; Ethics</h3>
+            <p>Graduates lead multidisciplinary teams with effective communication, professional ethics, and commitment to lifelong learning and social responsibility.</p>
+          </article>
+        </div>
+
+        <div class="po-strip reveal">
+          <div class="po-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            <span>Engineering Knowledge</span>
+          </div>
+          <div class="po-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <span>Problem Analysis</span>
+          </div>
+          <div class="po-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+            <span>Modern Tool Usage</span>
+          </div>
+          <div class="po-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <span>Teamwork &amp; Communication</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         DEPARTMENT EXCELLENCE & ACHIEVEMENTS
+         ========================================================= -->
+    <section class="section section-dark section-dark-grid" id="achievements">
+      <canvas class="web-canvas" data-web-theme="dark" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Track Record</span>
+          <h2 class="section-title">Department Excellence &amp; Achievements</h2>
+          <p class="section-desc">Our department takes immense pride in its consistent track record of academic excellence, student success, and impactful research contributions.</p>
+        </div>
+
+        <div class="achievement-grid">
+          <article class="achievement-card reveal">
+            <div class="ach-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
+            </div>
+            <h3>Excellent Placement Record</h3>
+            <p>Over 95% placement rate with average package of 6–8 LPA from top-tier IT companies.</p>
+          </article>
+
+          <article class="achievement-card reveal reveal-delay-1">
+            <div class="ach-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"></path><path d="M10 9V3"></path><path d="M14 9V3"></path><path d="M6.8 15 10 9h4l3.2 6"></path><path d="M5 20a2 2 0 0 1-1.7-3l1.7-3h14l1.7 3a2 2 0 0 1-1.7 3Z"></path></svg>
+            </div>
+            <h3>Active Research Labs</h3>
+            <p>Dedicated research centers in AI, ML, Cloud Computing, and Cybersecurity with ongoing projects.</p>
+          </article>
+
+          <article class="achievement-card reveal reveal-delay-2">
+            <div class="ach-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            </div>
+            <h3>Industry Partnerships</h3>
+            <p>Strong collaborations with Microsoft, IBM, TCS, Infosys, and other leading IT companies.</p>
+          </article>
+
+          <article class="achievement-card reveal">
+            <div class="ach-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>
+            </div>
+            <h3>Innovation Hub</h3>
+            <p>Student-led innovation projects, hackathons, and startup incubation initiatives throughout the year.</p>
+          </article>
+
+          <article class="achievement-card reveal reveal-delay-1">
+            <div class="ach-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            </div>
+            <h3>Expert Faculty</h3>
+            <p>Team of 30+ experienced faculty members with PhDs, industry expertise, and international publications.</p>
+          </article>
+
+          <article class="achievement-card reveal reveal-delay-2">
+            <div class="ach-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+            </div>
+            <h3>Scholar Development</h3>
+            <p>Continuous skill development through workshops, certifications, and international conference presentations.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4-YEAR ACADEMIC JOURNEY TIMELINE — NEW
+         ========================================================= -->
+    <section class="section section-light" id="roadmap">
+      <canvas class="web-canvas" data-web-theme="light" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Student Growth Path</span>
+          <h2 class="section-title">The 4-Year IT Journey</h2>
+          <p class="section-desc">A structured progression from coding fundamentals to R&amp;D publications, industry internships, and career launch.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-step reveal">
+            <div class="step-node">YR 01</div>
+            <div class="step-card">
+              <h3>Foundations</h3>
+              <p>Build core logic through programming basics, engineering mathematics, communication labs, and orientation into department clubs.</p>
+            </div>
+          </div>
+          <div class="timeline-step reveal reveal-delay-1">
+            <div class="step-node">YR 02</div>
+            <div class="step-card">
+              <h3>Core Engineering</h3>
+              <p>Master data structures, OOP, DBMS, operating systems, and computer networks while shipping your first club mini-projects.</p>
+            </div>
+          </div>
+          <div class="timeline-step reveal reveal-delay-2">
+            <div class="step-node">YR 03</div>
+            <div class="step-card">
+              <h3>Specialization &amp; R&amp;D</h3>
+              <p>Dive into AI/ML, cloud &amp; DevOps, cybersecurity, summer internships, national hackathons, and Subject-Oriented Club research papers.</p>
+            </div>
+          </div>
+          <div class="timeline-step reveal reveal-delay-3">
+            <div class="step-node">YR 04</div>
+            <div class="step-card">
+              <h3>Career Launch</h3>
+              <p>Deliver impactful capstone projects, pursue patent filings or publications, complete placement bootcamps, and launch into top tech roles.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         DEPARTMENT CLUBS & R&D ECOSYSTEM — NEW
+         ========================================================= -->
+    <section class="section section-dark section-dark-grid" id="clubs">
+      <canvas class="web-canvas" data-web-theme="dark" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Student Innovation &amp; R&amp;D</span>
+          <h2 class="section-title">Active Department Clubs</h2>
+          <p class="section-desc">Three dedicated student communities driving hands-on engineering, cloud deployment, and deeper student participation in Research &amp; Development.</p>
+        </div>
+
+        <div class="clubs-grid">
+          <article class="club-card reveal">
+            <span class="club-badge">Build &amp; Ship</span>
+            <h3>App Development Club</h3>
+            <p>Empowers students to craft real-world mobile and web apps, UI/UX prototypes, and campus utilities while competing in state and national hackathons.</p>
+          </article>
+          <article class="club-card reveal reveal-delay-1">
+            <span class="club-badge">Scale &amp; Deploy</span>
+            <h3>Cloud Computing Club</h3>
+            <p>Provides practical sprints on AWS, Azure, Docker, Kubernetes, and DevOps pipelines — helping learners earn global certifications and deploy scalable systems.</p>
+          </article>
+          <article class="club-card reveal reveal-delay-2">
+            <span class="club-badge">R&amp;D Focus</span>
+            <h3>Subject-Oriented Club (R&amp;D)</h3>
+            <p>Guides more students into Research &amp; Development through focused study circles, mini-projects, peer paper reviews, journal publications, and patent mentoring.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         WORLD-CLASS INFRASTRUCTURE & FACILITIES
+         ========================================================= -->
+    <section class="section section-white" id="facilities">
+      <canvas class="web-canvas" data-web-theme="light" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Campus Ecosystem</span>
+          <h2 class="section-title">World-Class Infrastructure &amp; Facilities</h2>
+          <p class="section-desc">State-of-the-art infrastructure and resources designed to foster comprehensive learning, experimentation, and innovation.</p>
+        </div>
+
+        <div class="facilities-grid">
+          <article class="facility-card reveal">
+            <div class="facility-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            </div>
+            <h3>Advanced Computer Laboratories</h3>
+            <p>Modern labs with latest hardware, high-speed internet, and software tools for database management, web development, cybersecurity, AI/ML, and cloud computing experiments.</p>
+          </article>
+
+          <article class="facility-card reveal reveal-delay-1">
+            <div class="facility-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </div>
+            <h3>Networking &amp; Security Lab</h3>
+            <p>Hands-on facilities for learning network configuration, system administration, penetration testing, and cybersecurity best practices in a controlled environment.</p>
+          </article>
+
+          <article class="facility-card reveal reveal-delay-2">
+            <div class="facility-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></svg>
+            </div>
+            <h3>AI &amp; Machine Learning Lab</h3>
+            <p>Equipped with GPU-enabled servers and industry-standard ML frameworks for deep learning research, data science projects, and AI application development.</p>
+          </article>
+
+          <article class="facility-card reveal">
+            <div class="facility-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>
+            </div>
+            <h3>Cloud Computing Resources</h3>
+            <p>Access to AWS, Azure, and Google Cloud platforms for experiential learning and deploying real-world applications at scale.</p>
+          </article>
+
+          <article class="facility-card reveal reveal-delay-1">
+            <div class="facility-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"></path><path d="M10 9V3"></path><path d="M14 9V3"></path><path d="M6.8 15 10 9h4l3.2 6"></path><path d="M5 20a2 2 0 0 1-1.7-3l1.7-3h14l1.7 3a2 2 0 0 1-1.7 3Z"></path></svg>
+            </div>
+            <h3>Project &amp; R&amp;D Innovation Center</h3>
+            <p>Dedicated collaborative zone supporting student club sprints, hackathon prototyping, faculty-guided research projects, and patent documentation.</p>
+          </article>
+
+          <article class="facility-card reveal reveal-delay-2">
+            <div class="facility-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            </div>
+            <h3>Digital Library &amp; Seminar Hall</h3>
+            <p>Rich access to technical journals, e-books, NPTEL/online learning resources, and AV-equipped seminar halls for guest lectures and symposiums.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FREQUENTLY ASKED QUESTIONS — NEW
+         ========================================================= -->
+    <section class="section section-light" id="faq">
+      <canvas class="web-canvas" data-web-theme="light" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Quick Answers</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-desc">Everything prospective students, learners, and parents commonly ask about our department.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item reveal">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>How can students join the App Development, Cloud, or Subject-Oriented R&amp;D Club?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>All IT students are welcome to participate starting from their first year. Club orientations and registrations are announced during department assemblies, on the Events page, and via the Events Register portal.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>How does the department support placements and internships?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>A dedicated placement and mentorship team guides students through aptitude training, coding bootcamps, resume reviews, mock interviews, and industry internships with leading partners including TCS, Infosys, IBM, and Microsoft.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Do students receive mentoring for research papers and patents?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. Through our Subject-Oriented Club (R&amp;D) and active research labs, experienced faculty mentor students one-on-one on literature surveys, prototype development, conference/journal publications, and patent filing.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Are cloud platforms and specialized labs accessible for project work?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Students have access to dedicated computer, networking/security, and GPU-enabled AI/ML labs along with AWS, Azure, and Google Cloud learning resources for hands-on experimentation and final-year capstone projects.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Where can I view faculty profiles, notes, or contact the department?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Use the top navigation bar to browse Faculty, Notes, Events, News, Gallery, or reach out directly through the Contact Us page for admissions, academic, or collaboration inquiries.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Developer Credits Footer -->
+  <footer class="site-footer">
+    <canvas class="web-canvas" data-web-theme="dark" aria-hidden="true"></canvas>
+    <div class="container">
+      <div class="developer-credit">
+        <span>Developed with ❤️ by</span>
+        <button type="button" class="dev-group" id="openAdminModal" aria-haspopup="dialog" aria-controls="adminContactModal">weBnovA</button>
+      </div>
     </div>
-
-    <div class="quality-metrics">
-      <div class="metric-box">
-        <div class="metric-number">20+</div>
-        <div class="metric-label">Years Experience</div>
-      </div>
-      <div class="metric-box">
-        <div class="metric-number">500+</div>
-        <div class="metric-label">Students Mentored</div>
-      </div>
-      <div class="metric-box">
-        <div class="metric-number">50+</div>
-        <div class="metric-label">Publications</div>
-      </div>
-      <div class="metric-box">
-        <div class="metric-number">100%</div>
-        <div class="metric-label">Dedication</div>
-      </div>
-    </div>
-
-    <div class="highlights-section">
-      <strong>🌟 Key Contributions:</strong>
-      <p>Pioneering industry collaborations, establishing state-of-the-art research labs, fostering innovation through student projects, and implementing curriculum aligned with global IT standards.</p>
-    </div>
-  </div>
-
-  <!-- 🔷 About Department -->
-  <div class="content-section">
-    <h2>About the Department of Information Technology</h2>
-    <p>The Department of Information Technology at Mailam Engineering College was established with a mission to produce world-class IT professionals equipped with cutting-edge technical knowledge and industry-relevant skills. Our department stands at the intersection of academic rigor and practical innovation, nurturing the technology leaders of tomorrow.</p>
-    <p>We offer a comprehensive, industry-aligned curriculum covering fundamental and advanced topics in programming, data structures, database management, networking, cybersecurity, artificial intelligence, and cloud computing. Our faculty members are highly experienced researchers, practitioners, and mentors actively engaged in groundbreaking research and consultancy projects with leading organizations.</p>
-    <p>State-of-the-art laboratories equipped with modern infrastructure, vibrant student clubs, regular technical seminars, hackathons, and industry collaborations ensure our students gain hands-on experience and stay at the cutting edge of technology trends.</p>
-
-    <h3>🎯 Our Vision</h3>
-    <p>To be a globally recognized center of excellence in Information Technology education, innovation, and research that drives technological advancement and creates a positive impact on society through ethical, responsible, and sustainable IT solutions.</p>
-
-    <h3>🚀 Our Mission</h3>
-    <ul>
-      <li>To provide world-class technical education grounded in strong theoretical foundations and practical industry exposure.</li>
-      <li>To foster a culture of innovation, creativity, and entrepreneurship that empowers students to develop transformative solutions.</li>
-      <li>To develop ethical, responsible IT professionals committed to continuous learning, professional excellence, and societal welfare.</li>
-      <li>To facilitate meaningful industry partnerships and knowledge transfer that bridge academia and practice.</li>
-    </ul>
-  </div>
-
-  <!-- 🔷 Department Achievements Section -->
-  <div class="content-section">
-    <h2>Department Excellence & Achievements</h2>
-    <p>Our department takes immense pride in its consistent track record of academic excellence, student success, and impactful research contributions.</p>
-
-    <div class="achievement-grid">
-      <div class="achievement-card">
-        <div class="achievement-icon">🏆</div>
-        <div class="achievement-title">Excellent Placement Record</div>
-        <div class="achievement-text">Over 95% placement rate with average package of 6-8 LPA from top-tier IT companies.</div>
-      </div>
-      <div class="achievement-card">
-        <div class="achievement-icon">🔬</div>
-        <div class="achievement-title">Active Research Labs</div>
-        <div class="achievement-text">Dedicated research centers in AI, ML, Cloud Computing, and Cybersecurity with ongoing projects.</div>
-      </div>
-      <div class="achievement-card">
-        <div class="achievement-icon">🌐</div>
-        <div class="achievement-title">Industry Partnerships</div>
-        <div class="achievement-text">Strong collaborations with Microsoft, IBM, TCS, Infosys, and other leading IT companies.</div>
-      </div>
-      <div class="achievement-card">
-        <div class="achievement-icon">💡</div>
-        <div class="achievement-title">Innovation Hub</div>
-        <div class="achievement-text">Student-led innovation projects, hackathons, and startup incubation initiatives throughout the year.</div>
-      </div>
-      <div class="achievement-card">
-        <div class="achievement-icon">📚</div>
-        <div class="achievement-title">Expert Faculty</div>
-        <div class="achievement-text">Team of 30+ experienced faculty members with PhDs, industry expertise, and international publications.</div>
-      </div>
-      <div class="achievement-card">
-        <div class="achievement-icon">🎓</div>
-        <div class="achievement-title">Scholar Development</div>
-        <div class="achievement-text">Continuous skill development through workshops, certifications, and international conference presentations.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 🔷 Facilities Section -->
-  <div class="content-section">
-    <h2>World-Class Infrastructure & Facilities</h2>
-    <p>Our department provides state-of-the-art infrastructure and resources designed to foster comprehensive learning and innovation.</p>
-    
-    <div class="highlights-section">
-      <strong>🖥️ Advanced Computer Laboratories:</strong>
-      <p>Modern labs with latest hardware, high-speed internet, and software tools for database management, web development, cybersecurity, AI/ML, and cloud computing experiments.</p>
-    </div>
-
-    <div class="highlights-section">
-      <strong>📡 Networking & Security Lab:</strong>
-      <p>Hands-on facilities for learning network configuration, system administration, penetration testing, and cybersecurity best practices in a controlled environment.</p>
-    </div>
-
-    <div class="highlights-section">
-      <strong>🤖 AI & Machine Learning Lab:</strong>
-      <p>Equipped with GPU-enabled servers and industry-standard ML frameworks for deep learning research, data science projects, and AI application development.</p>
-    </div>
-
-    <div class="highlights-section">
-      <strong>☁️ Cloud Computing Resources:</strong>
-      <p>Access to AWS, Azure, and Google Cloud platforms for experiential learning and deploying real-world applications at scale.</p>
-    </div>
-  </div>
-
-  <!-- 🔷 Footer -->
-  <!-- Footer -->
-  <footer class="footer">
-    <p>© <span id="year"></span> Developed with ❤️ by</p>
-    <p class="dev-group">weBnovA</p>
   </footer>
-  <br>
 
-  <!-- 🔷 Script -->
+  <!-- weBnovA Admin Contact Modal -->
+  <div class="admin-modal" id="adminContactModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="admin-modal-card">
+      <button type="button" class="admin-modal-close" id="closeAdminModal" aria-label="Close Admin Contact">&times;</button>
+      <h3 class="admin-modal-brand" id="adminModalTitle">weBnovA</h3>
+      <p class="admin-modal-sub">Connect with the site admin &amp; development team</p>
+
+      <div class="admin-contact-grid">
+        <a href="mailto:admin@example.com" class="admin-link-card email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span>Email</span>
+          <span class="meta">Send a message</span>
+        </a>
+
+        <a href="https://wa.me/917708089146" target="_blank" rel="noopener noreferrer" class="admin-link-card whatsapp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span>WhatsApp</span>
+          <span class="meta">Chat directly</span>
+        </a>
+
+        <a href="https://instagram.com/yourhandle" target="_blank" rel="noopener noreferrer" class="admin-link-card instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>Instagram</span>
+          <span class="meta">Follow &amp; DM</span>
+        </a>
+
+        <a href="https://www.linkedin.com/in/yourprofile" target="_blank" rel="noopener noreferrer" class="admin-link-card linkedin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+          <span>LinkedIn</span>
+          <span class="meta">Connect with us</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back To Top Ring -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg class="progress-ring" viewBox="0 0 50 50">
+      <circle class="bg" cx="25" cy="25" r="22"></circle>
+      <circle class="fg" id="progressRingCircle" cx="25" cy="25" r="22"></circle>
+    </svg>
+    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
   <script>
-    function toggleMenu() {
-      const navbar = document.getElementById("navbar");
-      const menuToggle = document.querySelector(".menu-toggle");
-      
-      if (navbar.classList.contains("active")) {
-        // Close menu
-        navbar.classList.remove("active");
-        menuToggle.style.visibility = "visible";
-        menuToggle.style.opacity = "1";
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ---------- Preloader ---------- */
+      function hideLoader() {
+        const loader = document.getElementById('loading-screen');
+        if (loader && !loader.classList.contains('hidden')) {
+          loader.classList.add('hidden');
+          setTimeout(() => { loader.style.display = 'none'; }, 600);
+        }
+      }
+      window.addEventListener('load', () => setTimeout(hideLoader, 250));
+      setTimeout(hideLoader, 2600);
+
+      /* ---------- Mobile Drawer Menu ---------- */
+      const siteNav = document.getElementById('siteNav');
+      const navbar = document.getElementById('navbar');
+      const menuToggle = document.getElementById('menuToggle');
+      const drawerClose = document.getElementById('drawerClose');
+      const navBackdrop = document.getElementById('navBackdrop');
+
+      function setMenuOpen(open) {
+        siteNav.classList.toggle('menu-open', open);
+        navbar.classList.toggle('active', open);
+        navBackdrop.classList.toggle('active', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+      menuToggle.addEventListener('click', () => setMenuOpen(!navbar.classList.contains('active')));
+      drawerClose.addEventListener('click', () => setMenuOpen(false));
+      navBackdrop.addEventListener('click', () => setMenuOpen(false));
+      navbar.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
+
+      /* ---------- Scroll Progress & Back-to-Top ---------- */
+      const scrollProgress = document.getElementById('scrollProgress');
+      const backToTop = document.getElementById('backToTop');
+      const ringCircle = document.getElementById('progressRingCircle');
+      const ringCircumference = 2 * Math.PI * 22;
+
+      function handleScroll() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+        scrollProgress.style.width = (pct * 100) + '%';
+        siteNav.classList.toggle('scrolled', scrollTop > 40);
+        backToTop.classList.toggle('visible', scrollTop > 420);
+        if (ringCircle) ringCircle.style.strokeDashoffset = String(ringCircumference * (1 - pct));
+      }
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+      backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' }));
+
+      /* ---------- Scroll Reveal ---------- */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !reducedMotion) {
+        const revealObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+        revealEls.forEach(el => { if (!el.classList.contains('visible')) revealObserver.observe(el); });
       } else {
-        // Open menu
-        navbar.classList.add("active");
-        menuToggle.style.visibility = "hidden";
-        menuToggle.style.opacity = "0";
+        revealEls.forEach(el => el.classList.add('visible'));
       }
-    }
 
-    // Close menu when a link is clicked
-    document.querySelectorAll('.navbar a').forEach(link => {
-      link.addEventListener('click', function() {
-        const navbar = document.getElementById("navbar");
-        const menuToggle = document.querySelector(".menu-toggle");
-        navbar.classList.remove("active");
-        menuToggle.style.visibility = "visible";
-        menuToggle.style.opacity = "1";
+      /* ---------- Animated HOD Counters ---------- */
+      function animateCounter(el) {
+        const target = parseInt(el.dataset.target, 10);
+        const suffix = el.dataset.suffix || '';
+        if (isNaN(target)) return;
+        if (reducedMotion) { el.textContent = target + suffix; return; }
+        const duration = 1600;
+        const start = performance.now();
+        function tick(now) {
+          const p = Math.min(1, (now - start) / duration);
+          el.textContent = Math.round((1 - Math.pow(1 - p, 4)) * target) + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = target + suffix;
+        }
+        requestAnimationFrame(tick);
+      }
+      if ('IntersectionObserver' in window) {
+        const metricObs = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) { animateCounter(entry.target); obs.unobserve(entry.target); }
+          });
+        }, { threshold: 0.4 });
+        document.querySelectorAll('.metric-number').forEach(el => metricObs.observe(el));
+      }
+
+      /* ---------- Vision / Mission / Values Tabs ---------- */
+      const vmvTabs = document.querySelectorAll('.vmv-tab');
+      const vmvPanes = document.querySelectorAll('.vmv-pane');
+      vmvTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const targetId = tab.dataset.tab;
+          vmvTabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+          vmvPanes.forEach(p => p.classList.remove('active'));
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+          const pane = document.getElementById(targetId);
+          if (pane) pane.classList.add('active');
+        });
       });
-    });
 
-     // Close menu when clicking outside of it (on mobile)
-    document.addEventListener('click', function(event) {
-      const navbar = document.getElementById("navbar");
-      const menuToggle = document.querySelector(".menu-toggle");
-      
-      if (navbar.classList.contains("active") && 
-          !navbar.contains(event.target) && 
-          !menuToggle.contains(event.target)) {
-        navbar.classList.remove("active");
-        menuToggle.style.visibility = "visible";
-        menuToggle.style.opacity = "1";
+      /* ---------- FAQ Accordion ---------- */
+      document.querySelectorAll('.faq-item').forEach(item => {
+        const btn = item.querySelector('.faq-question');
+        const ans = item.querySelector('.faq-answer');
+        btn.addEventListener('click', () => {
+          const isOpen = item.classList.contains('open');
+          document.querySelectorAll('.faq-item.open').forEach(other => {
+            other.classList.remove('open');
+            other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+            other.querySelector('.faq-answer').style.maxHeight = null;
+          });
+          if (!isOpen) {
+            item.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+            ans.style.maxHeight = ans.scrollHeight + 'px';
+          }
+        });
+      });
+
+      /* ---------- Snapshot 3D Tilt ---------- */
+      const snapshotTilt = document.getElementById('snapshotTilt');
+      if (snapshotTilt && !reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+        snapshotTilt.addEventListener('mousemove', (e) => {
+          const r = snapshotTilt.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          snapshotTilt.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 6}deg)`;
+        });
+        snapshotTilt.addEventListener('mouseleave', () => { snapshotTilt.style.transform = 'rotateY(0deg) rotateX(0deg)'; });
       }
-    });
 
-    window.addEventListener("load", () => {
-      const loader = document.getElementById("loading-screen");
-      if (loader) {
-        loader.style.opacity = "0";
-        setTimeout(() => loader.style.display = "none", 500);
+      /* ---------- Achievement Cursor Spotlight ---------- */
+      document.querySelectorAll('.achievement-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+
+      /* ---------- Live Sparkle Emitter on Department Name ---------- */
+      const deptBanner = document.getElementById('deptBanner');
+      if (deptBanner && !reducedMotion) {
+        const sparkColors = ['#ffd700', '#fff8c4', '#ffae00', '#7ef9ff', '#ffffff'];
+        function spawnSparkle() {
+          const el = document.createElement('span');
+          const isStar = Math.random() > 0.35;
+          el.className = 'sparkle-particle' + (isStar ? ' star' : '');
+          const size = isStar ? (6 + Math.random() * 10) : (2.5 + Math.random() * 3.5);
+          const color = sparkColors[Math.floor(Math.random() * sparkColors.length)];
+          el.style.width = size + 'px';
+          el.style.height = size + 'px';
+          el.style.left = (4 + Math.random() * 92) + '%';
+          el.style.top = (8 + Math.random() * 84) + '%';
+          el.style.background = color;
+          el.style.boxShadow = `0 0 ${Math.round(size + 5)}px ${color}`;
+          el.style.setProperty('--dx', ((Math.random() - 0.5) * 32).toFixed(1) + 'px');
+          el.style.setProperty('--dy', (-14 - Math.random() * 24).toFixed(1) + 'px');
+          const dur = 1.2 + Math.random() * 1.1;
+          el.style.setProperty('--dur', dur.toFixed(2) + 's');
+          deptBanner.appendChild(el);
+          setTimeout(() => el.remove(), dur * 1000 + 80);
+        }
+        setInterval(() => { spawnSparkle(); if (Math.random() > 0.45) spawnSparkle(); }, 280);
       }
-    });
 
-    document.addEventListener("contextmenu", e => e.preventDefault());
+      /* ---------- Multi-Section Interactive Web Network Canvases ---------- */
+      if (!reducedMotion) {
+        function initWebNetwork(canvas) {
+          const isLight = canvas.dataset.webTheme === 'light';
+          const isHero = canvas.dataset.hero === 'true';
+          const ctx = canvas.getContext('2d');
+          const parent = canvas.parentElement;
+          let width = 0, height = 0, particles = [], active = isHero, rafId = null;
+          const mouse = { x: null, y: null };
 
-    document.onkeydown = function(e) {
-      if (
-        e.key === "F12" || 
-        (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "J" || e.key === "C")) || 
-        (e.ctrlKey && e.key === "U")
-      ) {
-        return false;
+          function resize() {
+            width = canvas.width = parent.offsetWidth;
+            height = canvas.height = parent.offsetHeight;
+            if (!width || !height) return;
+            const divisor = isHero ? 15500 : (isLight ? 24000 : 18500);
+            const maxCount = isHero ? 74 : (isLight ? 42 : 56);
+            const count = Math.min(maxCount, Math.max(16, Math.floor((width * height) / divisor)));
+            particles = Array.from({ length: count }, () => ({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              vx: (Math.random() - 0.5) * (isHero ? 0.55 : 0.42),
+              vy: (Math.random() - 0.5) * (isHero ? 0.55 : 0.42),
+              r: Math.random() * (isHero ? 2.1 : 1.7) + 1.0,
+              gold: Math.random() > 0.45,
+              pulse: Math.random() * Math.PI * 2
+            }));
+          }
+
+          function draw() {
+            if (!active) { rafId = null; return; }
+            ctx.clearRect(0, 0, width, height);
+            const linkDist = isHero ? 148 : 138;
+            const mouseDist = isHero ? 190 : 175;
+            for (let i = 0; i < particles.length; i++) {
+              const p = particles[i];
+              p.x += p.vx;
+              p.y += p.vy;
+              p.pulse += 0.03;
+              if (p.x < 0 || p.x > width) p.vx *= -1;
+              if (p.y < 0 || p.y > height) p.vy *= -1;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, Math.max(0.8, p.r + Math.sin(p.pulse) * 0.4), 0, Math.PI * 2);
+              ctx.fillStyle = isLight
+                ? (p.gold ? 'rgba(168, 125, 33, 0.34)' : 'rgba(5, 150, 105, 0.28)')
+                : (p.gold ? 'rgba(229, 190, 92, 0.65)' : 'rgba(52, 211, 153, 0.62)');
+              ctx.fill();
+              for (let j = i + 1; j < particles.length; j++) {
+                const q = particles[j];
+                const dist = Math.hypot(p.x - q.x, p.y - q.y);
+                if (dist < linkDist) {
+                  const a = 1 - dist / linkDist;
+                  ctx.beginPath();
+                  ctx.moveTo(p.x, p.y);
+                  ctx.lineTo(q.x, q.y);
+                  ctx.strokeStyle = isLight
+                    ? (p.gold ? `rgba(168, 125, 33, ${a * 0.16})` : `rgba(5, 150, 105, ${a * 0.14})`)
+                    : (p.gold ? `rgba(229, 190, 92, ${a * (isHero ? 0.22 : 0.18)})` : `rgba(52, 211, 153, ${a * (isHero ? 0.18 : 0.15)})`);
+                  ctx.lineWidth = 0.85;
+                  ctx.stroke();
+                }
+              }
+              if (mouse.x !== null) {
+                const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+                if (md < mouseDist) {
+                  ctx.beginPath();
+                  ctx.moveTo(p.x, p.y);
+                  ctx.lineTo(mouse.x, mouse.y);
+                  ctx.strokeStyle = isLight
+                    ? `rgba(5, 150, 105, ${(1 - md / mouseDist) * 0.34})`
+                    : `rgba(52, 211, 153, ${(1 - md / mouseDist) * 0.42})`;
+                  ctx.lineWidth = 1.05;
+                  ctx.stroke();
+                }
+              }
+            }
+            if (mouse.x !== null) {
+              ctx.beginPath();
+              ctx.arc(mouse.x, mouse.y, 3, 0, Math.PI * 2);
+              ctx.fillStyle = isLight ? 'rgba(168, 125, 33, 0.45)' : 'rgba(229, 190, 92, 0.75)';
+              ctx.fill();
+            }
+            rafId = requestAnimationFrame(draw);
+          }
+
+          parent.addEventListener('mousemove', (e) => {
+            const rect = parent.getBoundingClientRect();
+            mouse.x = e.clientX - rect.left;
+            mouse.y = e.clientY - rect.top;
+          });
+          parent.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+          resize();
+          window.addEventListener('resize', resize);
+
+          if ('IntersectionObserver' in window && !isHero) {
+            new IntersectionObserver(entries => {
+              entries.forEach(entry => {
+                active = entry.isIntersecting;
+                if (active && rafId === null) draw();
+              });
+            }, { rootMargin: '120px 0px' }).observe(parent);
+          } else {
+            draw();
+          }
+        }
+        document.querySelectorAll('.web-canvas').forEach(initWebNetwork);
       }
-    };
+
+      /* ---------- Admin Contact Modal ---------- */
+      const openAdminModalBtn = document.getElementById('openAdminModal');
+      const adminContactModal = document.getElementById('adminContactModal');
+      const closeAdminModalBtn = document.getElementById('closeAdminModal');
+      function openAdminModal() {
+        if (!adminContactModal) return;
+        adminContactModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeAdminModal() {
+        if (adminContactModal && adminContactModal.classList.contains('open')) {
+          adminContactModal.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+      }
+      if (openAdminModalBtn) openAdminModalBtn.addEventListener('click', openAdminModal);
+      if (closeAdminModalBtn) closeAdminModalBtn.addEventListener('click', closeAdminModal);
+      if (adminContactModal) adminContactModal.addEventListener('click', (e) => { if (e.target === adminContactModal) closeAdminModal(); });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          setMenuOpen(false);
+          closeAdminModal();
+        }
+      });
+
+      /* ---------- Right-click & DevTools Guard (preserved) ---------- */
+      document.addEventListener('contextmenu', e => e.preventDefault());
+      document.onkeydown = function (e) {
+        if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) || (e.ctrlKey && e.key === 'U')) {
+          return false;
+        }
+      };
+    })();
   </script>
 </body>
 </html>
-
